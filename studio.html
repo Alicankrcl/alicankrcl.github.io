@@ -723,6 +723,17 @@
             .fea-hud-val { font-size: 0.74rem; }
             .fea-firing-pill { font-size: 0.65rem; padding: 3px 6px; }
         }
+
+        body.preview-embed {
+            background: #07070B !important;
+        }
+        body.preview-embed .top-bar,
+        body.preview-embed .minimal-caption,
+        body.preview-embed .fea-live-hud,
+        body.preview-embed .solver-window,
+        body.preview-embed .bottom-control-bar {
+            display: none !important;
+        }
     </style>
 </head>
 <body>
@@ -2415,8 +2426,24 @@
             }
         }
 
-        // Check URL parameter ?station=0|1|2 on startup
-        const urlStation = new URLSearchParams(window.location.search).get('station');
+        // Check URL parameter ?station=0|1|2 and ?preview=1 on startup
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlStation = urlParams.get('station');
+        const isPreviewEmbed = urlParams.get('preview') === '1';
+        if (isPreviewEmbed) {
+            document.body.classList.add('preview-embed');
+            scene.background.setHex(0x08080E);
+            controls.enableZoom = false;
+            controls.autoRotate = true;
+            controls.autoRotateSpeed = 0.85;
+        }
+
+        window.addEventListener('message', (ev) => {
+            if (ev.data && ev.data.type === 'flyToStation' && typeof window.flyToStation === 'function') {
+                window.flyToStation(Number(ev.data.station));
+            }
+        });
+
         const initStIdx = (urlStation !== null && STATIONS[parseInt(urlStation)]) ? parseInt(urlStation) : 1;
         flyToStation(initStIdx);
         camera.position.copy(getResponsiveCamPos(STATIONS[initStIdx]));

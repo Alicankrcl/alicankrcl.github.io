@@ -67,23 +67,25 @@
         /* --- AERODYNAMIC ATELIER: OBSIDIAN, DEEP VIOLET & BRUSHED TITANIUM --- */
         :root {
             --bg-main: #070709;
-            --bg-elevated: #0D0D12;
-            --bg-surface: #111118;
-            --bg-surface-hover: #171722;
+            --bg-elevated: rgba(13, 13, 18, 0.84);
+            --bg-surface: rgba(14, 14, 21, 0.82);
+            --bg-surface-hover: rgba(22, 22, 34, 0.9);
             --titanium: #E4E4E7;
             --titanium-dim: #A1A1AA;
             --titanium-muted: #71717A;
-            --border-color: rgba(228, 228, 231, 0.09);
-            --border-subtle: rgba(228, 228, 231, 0.055);
-            --border-titanium: rgba(228, 228, 231, 0.22);
-            --border-highlight: rgba(139, 92, 246, 0.48);
+            --border-color: rgba(228, 228, 231, 0.10);
+            --border-subtle: rgba(228, 228, 231, 0.06);
+            --border-titanium: rgba(228, 228, 231, 0.24);
+            --border-highlight: rgba(167, 139, 250, 0.52);
 
             --primary: #7C3AED;
             --primary-bright: #A78BFA;
             --primary-lavender: #DDD6FE;
-            --primary-soft: rgba(124, 58, 237, 0.14);
-            --gradient-title: linear-gradient(120deg, #FAFAFA 0%, #D4D4D8 45%, #A78BFA 100%);
-            --gradient-violet: linear-gradient(135deg, #C4B5FD 0%, #7C3AED 100%);
+            --primary-soft: rgba(124, 58, 237, 0.16);
+            --gradient-ti-violet: linear-gradient(120deg, #FAFAFA 0%, #D4D4D8 38%, #A78BFA 72%, #7C3AED 100%);
+            --gradient-title: linear-gradient(115deg, #FAFAFA 0%, #E4E4E7 50%, #C4B5FD 100%);
+            --gradient-violet: linear-gradient(135deg, #E4E4E7 0%, #A78BFA 42%, #7C3AED 100%);
+            --gradient-sheen: linear-gradient(90deg, transparent 0%, rgba(228, 228, 231, 0.42) 32%, rgba(167, 139, 250, 0.72) 68%, transparent 100%);
 
             --text-main: #FAFAFA;
             --text-secondary: #A1A1AA;
@@ -134,8 +136,9 @@
             pointer-events: none;
             z-index: 0;
             background:
-                radial-gradient(ellipse 68% 42% at 50% -12%, rgba(124, 58, 237, 0.18), transparent 72%),
-                radial-gradient(ellipse 46% 36% at 88% 36%, rgba(167, 139, 250, 0.055), transparent 70%);
+                radial-gradient(ellipse 72% 46% at 50% -10%, rgba(124, 58, 237, 0.22), transparent 72%),
+                radial-gradient(ellipse 48% 42% at 92% 44%, rgba(167, 139, 250, 0.08), transparent 70%),
+                radial-gradient(ellipse 52% 45% at 8% 82%, rgba(228, 228, 231, 0.04), transparent 72%);
         }
 
         .scroll-progress-bar {
@@ -351,8 +354,8 @@
         }
 
         .vernier-btn.active .vernier-dot {
-            width: 16px;
-            background: var(--primary-bright);
+            width: 18px;
+            background: var(--gradient-ti-violet);
         }
 
         .vernier-scale-track {
@@ -449,11 +452,14 @@
 
         .section-title {
             font-family: 'Syne', sans-serif;
-            font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+            font-size: clamp(1.75rem, 3.2vw, 2.45rem);
             font-weight: 700;
             letter-spacing: -0.03em;
-            color: var(--text-main);
             line-height: 1.14;
+            background: var(--gradient-title);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .section-sub {
@@ -483,32 +489,22 @@
             background: var(--bg-surface-hover);
         }
 
-        /* --- HERO: WIND-TUNNEL STREAMLINE STAGE --- */
+        /* --- HERO & CONTINUOUS FULL-PAGE WIND-TUNNEL STAGE --- */
+        #windTunnelCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.95;
+        }
+
         .hero-stage-wrap {
             position: relative;
             width: 100%;
             overflow: hidden;
             border-bottom: 1px solid var(--border-subtle);
-        }
-
-        #windTunnelCanvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0.92;
-        }
-
-        .hero-vignette-mask {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            z-index: 1;
-            background:
-                linear-gradient(90deg, rgba(7, 7, 9, 0.82) 0%, rgba(7, 7, 9, 0.42) 48%, rgba(7, 7, 9, 0.16) 100%),
-                linear-gradient(180deg, rgba(7, 7, 9, 0.2) 0%, rgba(7, 7, 9, 0) 65%, rgba(7, 7, 9, 0.95) 100%);
         }
 
         #home {
@@ -602,14 +598,15 @@
         }
 
         .btn-primary {
-            background: var(--primary);
+            background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
             color: #FAFAFA;
-            border-color: var(--primary);
+            border-color: rgba(196, 181, 253, 0.35);
+            box-shadow: 0 8px 26px rgba(124, 58, 237, 0.25);
         }
 
         .btn-primary:hover {
-            background: #6D28D9;
-            border-color: #6D28D9;
+            background: linear-gradient(135deg, #A78BFA 0%, #7C3AED 100%);
+            border-color: rgba(228, 228, 231, 0.48);
             transform: translateY(-1px);
         }
 
@@ -811,139 +808,88 @@
         }
 
         .view-mode-btn.active {
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--text-main);
+            background: rgba(167, 139, 250, 0.16);
+            color: var(--primary-lavender);
         }
 
-        /* Showcase Mode (Desktop Accordion Stage) */
-        .projects-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
+        /* Metallic Titanium-Violet Card Top Edge Sheen */
+        .project-card,
+        .sim-console,
+        .engineering-hud-card,
+        .contact-wrapper {
+            position: relative;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
         }
 
-        .showcase-row {
-            display: flex;
-            gap: 14px;
-            height: 490px;
+        .project-card::before,
+        .sim-console::before,
+        .engineering-hud-card::before,
+        .contact-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: var(--gradient-sheen);
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        /* Large Full-Size 2-Column Showcase Grid */
+        .projects-grid.showcase-mode {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
         }
 
         .projects-grid.showcase-mode .project-card {
-            position: relative;
-            flex: 0.68;
-            min-width: 0;
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border-color);
             background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
             overflow: hidden;
-            cursor: pointer;
             display: flex;
             flex-direction: column;
-            transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.35s ease;
+            transition: var(--transition-smooth);
         }
 
-        .projects-grid.showcase-mode .project-card:focus-visible {
-            outline: 2px solid var(--primary-bright);
-            outline-offset: 2px;
-        }
-
-        .projects-grid.showcase-mode .project-card.is-expanded {
-            flex: 2.95;
-            cursor: default;
+        .projects-grid.showcase-mode .project-card:hover {
             border-color: var(--border-highlight);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            background: var(--bg-surface-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
         }
 
         .projects-grid.showcase-mode .project-image-slider {
             position: relative;
             width: 100%;
-            flex: 1;
-            min-height: 0;
+            aspect-ratio: 16 / 10;
+            min-height: 240px;
             background: #09090D;
+            border-bottom: 1px solid var(--border-subtle);
             overflow: hidden;
-        }
-
-        .projects-grid.showcase-mode .project-card.is-expanded .project-image-slider {
             cursor: pointer;
         }
 
-        .projects-grid.showcase-mode .project-image-slider::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background: linear-gradient(180deg, rgba(7,7,9,0.08) 0%, rgba(7,7,9,0.22) 55%, rgba(7,7,9,0.88) 100%);
-            z-index: 1;
-        }
-
-        .collapsed-plate {
-            position: absolute;
-            left: 14px;
-            right: 14px;
-            bottom: 16px;
-            z-index: 4;
-            pointer-events: none;
+        .projects-grid.showcase-mode .project-content {
+            padding: 22px 24px 24px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
-            transition: opacity 0.25s ease, transform 0.25s ease;
-        }
-
-        .projects-grid.showcase-mode .project-card.is-expanded .collapsed-plate {
-            opacity: 0;
-            transform: translateY(8px);
-        }
-
-        .collapsed-tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.66rem;
-            color: var(--primary-lavender);
-            letter-spacing: 0.04em;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .collapsed-title {
-            font-family: 'Syne', sans-serif;
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: var(--text-main);
-            line-height: 1.25;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .projects-grid.showcase-mode .project-content {
-            max-height: 0;
-            opacity: 0;
-            overflow: hidden;
-            padding: 0 24px;
-            background: var(--bg-surface);
-            border-top: 1px solid transparent;
-            transition: max-height 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, padding 0.4s ease;
-        }
-
-        .projects-grid.showcase-mode .project-card.is-expanded .project-content {
-            max-height: 290px;
-            opacity: 1;
-            padding: 20px 24px 22px;
-            border-top-color: var(--border-subtle);
-        }
-
-        .projects-grid.showcase-mode .project-card:not(.is-expanded) .slider-nav,
-        .projects-grid.showcase-mode .project-card:not(.is-expanded) .slider-dots,
-        .projects-grid.showcase-mode .project-card:not(.is-expanded) .expand-hint,
-        .projects-grid.showcase-mode .project-card:not(.is-expanded) .slider-counter {
-            display: none;
+            justify-content: space-between;
+            flex: 1;
         }
 
         /* List Mode (Horizontal Editorial Rows) */
+        .projects-grid.list-mode {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
         .projects-grid.list-mode .project-card {
             display: grid;
-            grid-template-columns: 360px 1fr;
+            grid-template-columns: 380px 1fr;
             background: var(--bg-surface);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
@@ -956,14 +902,10 @@
             background: var(--bg-surface-hover);
         }
 
-        .projects-grid.list-mode .collapsed-plate {
-            display: none;
-        }
-
         .projects-grid.list-mode .project-image-slider {
             position: relative;
             width: 100%;
-            min-height: 235px;
+            min-height: 245px;
             background: #09090D;
             border-right: 1px solid var(--border-subtle);
             overflow: hidden;
@@ -1274,10 +1216,10 @@
             100% { background-position: -200% 0; }
         }
 
-        /* --- SPLIT-STAGE 3B CONSOLE --- */
+        /* --- SPLIT-STAGE LIVE 3D WEBGL CONSOLE --- */
         .sim-console {
             display: grid;
-            grid-template-columns: 330px 1fr;
+            grid-template-columns: 340px 1fr;
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
             background: var(--bg-surface);
@@ -1297,21 +1239,55 @@
             border: none;
             border-bottom: 1px solid var(--border-subtle);
             border-left: 3px solid transparent;
-            padding: 24px 22px;
+            padding: 18px 20px;
             cursor: pointer;
             transition: background-color 0.2s ease, border-left-color 0.2s ease;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 10px;
         }
 
         .sim-tab-btn:hover {
-            background: rgba(255, 255, 255, 0.025);
+            background: rgba(255, 255, 255, 0.03);
         }
 
         .sim-tab-btn.active {
-            background: rgba(124, 58, 237, 0.08);
+            background: linear-gradient(90deg, rgba(124, 58, 237, 0.14) 0%, rgba(17, 17, 24, 0.2) 100%);
             border-left-color: var(--primary-bright);
+        }
+
+        .sim-tab-thumb {
+            width: 100%;
+            height: 98px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: radial-gradient(circle at 40% 35%, rgba(124, 58, 237, 0.16), #08080D 75%);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .sim-tab-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .sim-tab-btn:hover .sim-tab-thumb img {
+            transform: scale(1.03);
+        }
+
+        .sim-tab-thumb-fallback {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--primary-lavender);
         }
 
         .sim-tab-top {
@@ -1335,56 +1311,93 @@
         }
 
         .sim-tab-title {
-            font-size: 1rem;
+            font-size: 0.98rem;
             font-weight: 600;
             color: var(--text-main);
-            line-height: 1.35;
+            line-height: 1.32;
         }
 
         .sim-tab-sub {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: var(--text-secondary);
-            line-height: 1.48;
+            line-height: 1.45;
         }
 
         .sim-rail-note {
             margin-top: auto;
-            padding: 20px 22px;
-            font-size: 0.78rem;
+            padding: 18px 20px;
+            font-size: 0.76rem;
             color: var(--text-muted);
             line-height: 1.55;
         }
 
         .sim-stage-viewport {
-            padding: 30px 32px;
+            padding: 26px 28px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 22px;
-            background: radial-gradient(circle at 75% 24%, rgba(124, 58, 237, 0.11), transparent 64%);
+            gap: 20px;
+            background: radial-gradient(circle at 75% 22%, rgba(124, 58, 237, 0.12), transparent 65%);
         }
 
-        .sim-schematic-box {
+        .sim-live-viewport {
             width: 100%;
-            height: 210px;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-            background: #08080C;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
+            height: 410px;
+            border-radius: 12px;
+            border: 1px solid rgba(167, 139, 250, 0.28);
+            background: #08080E;
             position: relative;
-            padding: 12px 20px;
+            overflow: hidden;
         }
 
-        .sim-schematic-badge {
+        .sim-live-badge {
             position: absolute;
-            top: 10px;
+            top: 12px;
             left: 12px;
+            z-index: 4;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--primary-lavender);
+            background: rgba(7, 7, 11, 0.82);
+            border: 1px solid rgba(167, 139, 250, 0.34);
+            padding: 4px 10px;
+            border-radius: 6px;
+            pointer-events: none;
+        }
+
+        .sim-live-hint {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            z-index: 4;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.68rem;
             color: var(--titanium-dim);
+            background: rgba(7, 7, 11, 0.76);
+            border: 1px solid rgba(228, 228, 231, 0.14);
+            padding: 4px 10px;
+            border-radius: 6px;
+            pointer-events: none;
+        }
+
+        .sim-frame-loader {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            background: radial-gradient(circle at 50% 45%, rgba(124, 58, 237, 0.14), #08080E 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--primary-lavender);
+            transition: opacity 0.3s ease;
+        }
+
+        .sim-frame-loader.hidden {
+            opacity: 0;
+            pointer-events: none;
         }
 
         .sim-stage-title {
@@ -1439,19 +1452,20 @@
             gap: 8px;
             padding: 11px 22px;
             border-radius: var(--radius-md);
-            border: 1px solid var(--primary);
-            background: var(--primary);
+            border: 1px solid rgba(196, 181, 253, 0.36);
+            background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
             color: #FAFAFA;
             font-family: inherit;
             font-size: 0.88rem;
             font-weight: 500;
             cursor: pointer;
             transition: var(--transition-smooth);
+            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.24);
         }
 
         .btn-violet-studio:hover {
-            background: #6D28D9;
-            border-color: #6D28D9;
+            background: linear-gradient(135deg, #A78BFA 0%, #7C3AED 100%);
+            border-color: rgba(228, 228, 231, 0.5);
             transform: translateY(-1px);
         }
 
@@ -2289,42 +2303,13 @@
         }
 
         @media (max-width: 960px) {
-            .showcase-row {
-                flex-direction: column;
-                height: auto;
-                gap: 20px;
-            }
-
-            .projects-grid.showcase-mode .project-card {
-                flex: none;
-                cursor: default;
-            }
-
-            .projects-grid.showcase-mode .project-image-slider {
-                aspect-ratio: 16 / 10;
-                min-height: 210px;
-            }
-
-            .projects-grid.showcase-mode .collapsed-plate {
-                display: none;
-            }
-
-            .projects-grid.showcase-mode .project-content {
-                max-height: none;
-                opacity: 1;
-                padding: 20px 22px 22px;
-                border-top-color: var(--border-subtle);
-            }
-
-            .projects-grid.showcase-mode .project-card:not(.is-expanded) .slider-nav,
-            .projects-grid.showcase-mode .project-card:not(.is-expanded) .slider-dots,
-            .projects-grid.showcase-mode .project-card:not(.is-expanded) .expand-hint,
-            .projects-grid.showcase-mode .project-card:not(.is-expanded) .slider-counter {
-                display: flex;
-            }
-
+            .projects-grid.showcase-mode,
             .projects-grid.list-mode .project-card {
                 grid-template-columns: 1fr;
+            }
+
+            .sim-live-viewport {
+                height: 310px;
             }
 
             .projects-grid.list-mode .project-image-slider {
@@ -2418,6 +2403,7 @@
     </style>
 </head>
 <body>
+    <canvas id="windTunnelCanvas" aria-hidden="true"></canvas>
     <div class="ambient-vignette" aria-hidden="true"></div>
     <div class="scroll-progress-bar" id="scrollProgressBar"></div>
 
@@ -2462,9 +2448,6 @@
 
     <main>
     <div class="hero-stage-wrap">
-        <canvas id="windTunnelCanvas" aria-hidden="true"></canvas>
-        <div class="hero-vignette-mask" aria-hidden="true"></div>
-
         <section id="home">
             <div class="hero-editorial">
                 <div class="hero-eyebrow">
@@ -2502,12 +2485,8 @@
                     </div>
                 </div>
 
-                <div class="hero-flow-controls" aria-label="Akış Simülasyonu Kontrolleri">
-                    <span class="flow-ctrl-label">Akış</span>
-                    <button type="button" class="flow-speed-btn" data-flow-speed="15">15 m/s</button>
-                    <button type="button" class="flow-speed-btn active" data-flow-speed="35">35 m/s</button>
-                    <button type="button" class="flow-speed-btn" data-flow-speed="60">60 m/s</button>
-                    <button type="button" class="flow-toggle-btn" id="windFlowToggle">Akışı Durdur</button>
+                <div class="hero-flow-controls" aria-label="Akış Kontrolü">
+                    <button type="button" class="flow-toggle-btn" style="border-left:none;margin-left:0;padding-left:8px;" id="windFlowToggle">Akışı Durdur</button>
                 </div>
             </div>
         </section>
@@ -2515,9 +2494,9 @@
 
     <section id="projects" class="reveal">
         <div class="section-header">
-            <span class="section-kicker">Vitrin</span>
+            <span class="section-kicker">Projeler</span>
             <h2 class="section-title">Projeler &amp; Çalışmalar</h2>
-            <p class="section-sub">Herhangi bir kartın üzerine gelerek ya da seçerek sahneyi genişletebilir, ilgili 3B model ve teknik raporu açabilirsiniz.</p>
+            <p class="section-sub">Tüm mekanik tasarım, yüzey modelleme ve analiz çalışmalarını büyük önizleme, 3B model ve teknik raporlarıyla inceleyebilirsiniz.</p>
         </div>
 
         <div class="projects-toolbar" id="projectsToolbar">
@@ -2531,7 +2510,7 @@
             </div>
 
             <div class="view-mode-switch" id="projectViewToggle" role="group" aria-label="Görünüm Modu">
-                <button type="button" class="view-mode-btn active" data-view="showcase">Vitrin</button>
+                <button type="button" class="view-mode-btn active" data-view="showcase">Büyük Kart</button>
                 <button type="button" class="view-mode-btn" data-view="list">Liste</button>
             </div>
         </div>
@@ -2558,6 +2537,9 @@
         <div class="sim-console">
             <div class="sim-selector-rail" role="tablist" aria-label="3B Model Seçici">
                 <button type="button" class="sim-tab-btn active" data-sim-id="1" role="tab" aria-selected="true">
+                    <div class="sim-tab-thumb" id="simThumb1">
+                        <div class="sim-tab-thumb-fallback"><i class="fas fa-cogs"></i> <span>Rotax 912 ULS 3B</span></div>
+                    </div>
                     <div class="sim-tab-top">
                         <span class="sim-tab-code">Model 01 &middot; Mekanizma</span>
                         <span class="sim-tab-tri">17.104 STL</span>
@@ -2567,6 +2549,9 @@
                 </button>
 
                 <button type="button" class="sim-tab-btn" data-sim-id="2" role="tab" aria-selected="false">
+                    <div class="sim-tab-thumb" id="simThumb2">
+                        <div class="sim-tab-thumb-fallback"><i class="fas fa-wind"></i> <span>Audi R8 GSD 3B</span></div>
+                    </div>
                     <div class="sim-tab-top">
                         <span class="sim-tab-code">Model 02 &middot; Yüzey &amp; Akış</span>
                         <span class="sim-tab-tri">97.378 STL</span>
@@ -2576,11 +2561,21 @@
                 </button>
 
                 <div class="sim-rail-note">
-                    Seçili modeli sağdaki konsoldan inceleyebilir veya gerçek zamanlı 3B WebGL stüdyosunda tam kontrolle açabilirsiniz.
+                    Sağdaki canlı 3B WebGL penceresinde gerçek CATIA V5 modellerini doğrudan döndürebilir, alttan tam ekran çözücüyü açabilirsiniz.
                 </div>
             </div>
 
-            <div class="sim-stage-viewport" id="simStagePanel"></div>
+            <div class="sim-stage-viewport" id="simStagePanel">
+                <div class="sim-live-viewport">
+                    <span class="sim-live-badge" id="simLiveBadge">CANLI 3B WEBGL &middot; ROTAX 912 ULS &middot; 17.104 STL</span>
+                    <span class="sim-live-hint"><i class="fas fa-arrows-alt"></i> 360&deg; döndürmek için sürükleyin</span>
+                    <div class="sim-frame-loader" id="simFrameLoader">
+                        <i class="fas fa-circle-notch fa-spin"></i> <span>3B CAD Stüdyosu yükleniyor...</span>
+                    </div>
+                    <iframe id="simLiveFrame" src="about:blank" title="Canlı 3B CAD Stüdyosu Önizlemesi" style="width:100%;height:100%;border:none;display:block;"></iframe>
+                </div>
+                <div id="simStageMeta"></div>
+            </div>
         </div>
     </section>
 
@@ -3138,10 +3133,6 @@
                         ${imagesHTML}
                         ${navHTML}
                         ${dotsHTML}
-                        <div class="collapsed-plate">
-                            <span class="collapsed-tag">${primaryTag}</span>
-                            <h3 class="collapsed-title">${displayTitle}</h3>
-                        </div>
                     </div>`;
             } else {
                 const bp = getBlueprintMeta(project);
@@ -3151,10 +3142,6 @@
                         <div class="tech-blueprint-cover">
                             <div class="tech-blueprint-icon"><i class="fas ${bp.icon}"></i></div>
                             <div class="tech-blueprint-label">${bp.label}</div>
-                        </div>
-                        <div class="collapsed-plate">
-                            <span class="collapsed-tag">${primaryTag}</span>
-                            <h3 class="collapsed-title">${displayTitle}</h3>
                         </div>
                     </div>`;
             }
@@ -3300,22 +3287,24 @@
                 return;
             }
 
-            if (projectViewMode === 'list') {
-                grid.innerHTML = filtered.map(({ project, originalIdx }) => renderProjectCard(project, originalIdx, true)).join('');
-            } else {
-                const rowsHTML = [];
-                const chunkSize = 4;
-                for (let i = 0; i < filtered.length; i += chunkSize) {
-                    const chunk = filtered.slice(i, i + chunkSize);
-                    const cards = chunk.map(({ project, originalIdx }, idxInRow) =>
-                        renderProjectCard(project, originalIdx, idxInRow === 0)
-                    ).join('');
-                    rowsHTML.push(`<div class="showcase-row">${cards}</div>`);
-                }
-                grid.innerHTML = rowsHTML.join('');
-                initShowcaseInteractions();
-            }
+            grid.innerHTML = filtered.map(({ project, originalIdx }) => renderProjectCard(project, originalIdx, true)).join('');
             initSliders();
+        }
+
+        function syncSimSelectorThumbnails(projects) {
+            if (!Array.isArray(projects)) return;
+            const boxerProj = projects.find(p => isBoxerMotorProject(p));
+            const audiProj = projects.find(p => (p.title || '').toLowerCase().includes('audi'));
+            const boxerImgs = boxerProj ? getProjectPhotos(boxerProj) : [];
+            const audiImgs = audiProj ? getProjectPhotos(audiProj) : [];
+            const t1 = document.getElementById('simThumb1');
+            const t2 = document.getElementById('simThumb2');
+            if (t1 && boxerImgs.length > 0) {
+                t1.innerHTML = `<img src="${boxerImgs[0]}" alt="Rotax 912 ULS" loading="lazy" decoding="async">`;
+            }
+            if (t2 && audiImgs.length > 0) {
+                t2.innerHTML = `<img src="${audiImgs[0]}" alt="Audi R8" loading="lazy" decoding="async">`;
+            }
         }
 
         async function loadProjects() {
@@ -3340,9 +3329,10 @@
             } catch (err) {
                 allProjectsData = [...OFFLINE_FALLBACK_PROJECTS];
             }
+            syncSimSelectorThumbnails(allProjectsData);
             initFilterButtons();
             filterAndRenderProjects();
-            grid.style.display = 'flex';
+            grid.style.display = '';
             loading.style.display = 'none';
         }
 
@@ -3354,10 +3344,6 @@
 
                 slider.addEventListener('click', (e) => {
                     if (e.target.closest('.slider-btn') || e.target.closest('.slider-dot')) return;
-                    const parentCard = slider.closest('.project-card');
-                    if (projectViewMode === 'showcase' && window.innerWidth > 960 && parentCard && !parentCard.classList.contains('is-expanded')) {
-                        return;
-                    }
                     openProjectDetail(projIdx, current);
                 });
 
@@ -3972,7 +3958,7 @@
             }
         });
 
-        /* --- INTERACTIVE WIND-TUNNEL POTENTIAL FLOW ENGINE --- */
+        /* --- CONTINUOUS FULL-PAGE WIND-TUNNEL POTENTIAL FLOW ENGINE --- */
         function initWindTunnelCanvas() {
             const canvas = document.getElementById('windTunnelCanvas');
             if (!canvas) return;
@@ -3981,51 +3967,40 @@
 
             const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const toggleBtn = document.getElementById('windFlowToggle');
-            const speedBtns = document.querySelectorAll('[data-flow-speed]');
             let isRunning = !reducedMotion;
-            let flowSpeed = 35;
+            const flowSpeed = 42;
             let animId = null;
-            let inView = true;
             let w = 0, h = 0, dpr = 1;
             let phase = 0;
 
-            const pointer = { x: 0.72, y: 0.45, tx: 0.72, ty: 0.45, active: false };
+            const pointer = { x: 0.72, y: 0.42, tx: 0.72, ty: 0.42, active: false };
 
             function resize() {
-                const rect = canvas.getBoundingClientRect();
-                if (!rect.width || !rect.height) return;
+                const vw = window.innerWidth;
+                const vh = window.innerHeight;
+                if (!vw || !vh) return;
                 dpr = Math.min(window.devicePixelRatio || 1, 2);
-                w = rect.width;
-                h = rect.height;
+                w = vw;
+                h = vh;
                 canvas.width = Math.round(w * dpr);
                 canvas.height = Math.round(h * dpr);
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             }
 
-            const ro = new ResizeObserver(() => resize());
-            ro.observe(canvas);
+            window.addEventListener('resize', resize, { passive: true });
             resize();
 
-            const heroWrap = canvas.closest('.hero-stage-wrap');
-            if (heroWrap) {
-                heroWrap.addEventListener('pointermove', (e) => {
-                    const rect = canvas.getBoundingClientRect();
-                    pointer.tx = Math.max(0.05, Math.min(0.95, (e.clientX - rect.left) / rect.width));
-                    pointer.ty = Math.max(0.08, Math.min(0.92, (e.clientY - rect.top) / rect.height));
-                    pointer.active = true;
-                });
-                heroWrap.addEventListener('pointerleave', () => {
-                    pointer.active = false;
-                    pointer.tx = 0.72;
-                    pointer.ty = 0.46;
-                });
+            window.addEventListener('pointermove', (e) => {
+                pointer.tx = Math.max(0.04, Math.min(0.96, e.clientX / (w || 1)));
+                pointer.ty = Math.max(0.06, Math.min(0.94, e.clientY / (h || 1)));
+                pointer.active = true;
+            }, { passive: true });
 
-                const io = new IntersectionObserver((entries) => {
-                    inView = entries[0].isIntersecting;
-                    if (inView && isRunning && !animId) loop();
-                }, { threshold: 0.05 });
-                io.observe(heroWrap);
-            }
+            document.addEventListener('pointerleave', () => {
+                pointer.active = false;
+                pointer.tx = 0.72;
+                pointer.ty = 0.42;
+            });
 
             if (toggleBtn) {
                 toggleBtn.textContent = isRunning ? 'Akışı Durdur' : 'Akışı Başlat';
@@ -4042,43 +4017,19 @@
                 });
             }
 
-            speedBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    speedBtns.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    flowSpeed = parseFloat(btn.dataset.flowSpeed || '35');
-                });
-            });
-
-            function drawAirfoilOutline(cx, cy, chord) {
-                ctx.save();
-                ctx.translate(cx, cy);
-                ctx.rotate(-0.08);
-                ctx.beginPath();
-                ctx.moveTo(-chord * 0.48, 0);
-                ctx.bezierCurveTo(-chord * 0.35, -chord * 0.14, chord * 0.08, -chord * 0.1, chord * 0.5, 0.02 * chord);
-                ctx.bezierCurveTo(chord * 0.12, chord * 0.04, -chord * 0.32, chord * 0.08, -chord * 0.48, 0);
-                ctx.closePath();
-                ctx.strokeStyle = 'rgba(228, 228, 231, 0.22)';
-                ctx.lineWidth = 1.2;
-                ctx.fillStyle = 'rgba(124, 58, 237, 0.07)';
-                ctx.fill();
-                ctx.stroke();
-                ctx.restore();
-            }
-
             function drawFrame() {
                 if (!w || !h) return;
                 ctx.clearRect(0, 0, w, h);
 
-                pointer.x += (pointer.tx - pointer.x) * 0.07;
-                pointer.y += (pointer.ty - pointer.y) * 0.07;
+                pointer.x += (pointer.tx - pointer.x) * 0.08;
+                pointer.y += (pointer.ty - pointer.y) * 0.08;
 
-                const foilX = w * 0.72;
-                const foilY = h * 0.46;
+                const scrollBiasY = ((window.pageYOffset || 0) * 0.08) % Math.max(120, h);
+                const foilX = w * 0.74;
+                const foilY = h * 0.36;
                 const px = w * pointer.x;
                 const py = h * pointer.y;
-                const lineCount = 24;
+                const lineCount = 28;
                 const stepX = 18;
 
                 for (let i = 0; i < lineCount; i++) {
@@ -4086,58 +4037,58 @@
                     const distToFoilY = Math.abs(baseY - foilY);
                     const distToCursorY = pointer.active ? Math.abs(baseY - py) : 999;
                     const energy = Math.max(
-                        Math.max(0, 1 - distToFoilY / (h * 0.34)),
-                        pointer.active ? Math.max(0, 1 - distToCursorY / (h * 0.24)) * 0.9 : 0
+                        Math.max(0, 1 - distToFoilY / (h * 0.38)) * 0.85,
+                        pointer.active ? Math.max(0, 1 - distToCursorY / (h * 0.28)) : 0
                     );
+
+                    const grad = ctx.createLinearGradient(0, baseY, w, baseY);
+                    const baseAlpha = 0.14 + energy * 0.34;
+                    const violetAlpha = 0.24 + energy * 0.48;
+                    grad.addColorStop(0, `rgba(228, 228, 231, ${baseAlpha.toFixed(3)})`);
+                    grad.addColorStop(0.45, `rgba(167, 139, 250, ${violetAlpha.toFixed(3)})`);
+                    grad.addColorStop(0.75, `rgba(196, 181, 253, ${(violetAlpha * 0.92).toFixed(3)})`);
+                    grad.addColorStop(1, `rgba(228, 228, 231, ${(baseAlpha * 0.75).toFixed(3)})`);
 
                     ctx.beginPath();
                     for (let x = -20; x <= w + 20; x += stepX) {
                         const dxF = x - foilX;
                         const dyF = baseY - foilY;
-                        const r2F = dxF * dxF + dyF * dyF + 3800;
-                        const deflF = (dyF / r2F) * 2600;
+                        const r2F = dxF * dxF + dyF * dyF + 4200;
+                        const deflF = (dyF / r2F) * 2800;
 
                         let deflP = 0;
                         if (pointer.active) {
                             const dxP = x - px;
                             const dyP = baseY - py;
                             const r2P = dxP * dxP + dyP * dyP + 2600;
-                            deflP = (dyP / r2P) * 1900;
+                            deflP = (dyP / r2P) * 2200;
                         }
 
-                        const wave = Math.sin(x * 0.011 - phase + i * 0.35) * (2.2 + energy * 3.8);
+                        const wave = Math.sin(x * 0.01 - phase + i * 0.34 + scrollBiasY * 0.005) * (2.6 + energy * 4.2);
                         const y = baseY + deflF + deflP + wave;
                         if (x === -20) ctx.moveTo(x, y);
                         else ctx.lineTo(x, y);
                     }
 
-                    const alpha = 0.09 + energy * 0.34;
-                    ctx.strokeStyle = energy > 0.38
-                        ? `rgba(167, 139, 250, ${alpha.toFixed(3)})`
-                        : `rgba(228, 228, 231, ${alpha.toFixed(3)})`;
-                    ctx.lineWidth = energy > 0.45 ? 1.35 : 0.9;
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = energy > 0.38 ? 1.45 : 0.95;
                     ctx.stroke();
 
-                    // Traveling tracer segment on selected streamlines
-                    if (i % 3 === 0) {
-                        const tracerX = ((phase * 95 + i * 130) % (w + 180)) - 90;
+                    if (i % 2 === 0) {
+                        const tracerX = ((phase * 115 + i * 140) % (w + 180)) - 90;
                         const dxF = tracerX - foilX;
                         const dyF = baseY - foilY;
-                        const ty = baseY + (dyF / (dxF * dxF + dyF * dyF + 3800)) * 2600;
+                        const ty = baseY + (dyF / (dxF * dxF + dyF * dyF + 4200)) * 2800;
                         ctx.beginPath();
-                        ctx.arc(tracerX, ty, energy > 0.35 ? 1.7 : 1.15, 0, Math.PI * 2);
-                        ctx.fillStyle = energy > 0.35 ? 'rgba(196, 181, 253, 0.85)' : 'rgba(228, 228, 231, 0.42)';
+                        ctx.arc(tracerX, ty, energy > 0.35 ? 1.85 : 1.25, 0, Math.PI * 2);
+                        ctx.fillStyle = energy > 0.35 ? 'rgba(221, 214, 254, 0.9)' : 'rgba(228, 228, 231, 0.45)';
                         ctx.fill();
                     }
-                }
-
-                if (w > 860) {
-                    drawAirfoilOutline(foilX, foilY, Math.min(260, w * 0.22));
                 }
             }
 
             function loop() {
-                if (!isRunning || !inView) {
+                if (!isRunning) {
                     animId = null;
                     return;
                 }
@@ -4150,107 +4101,118 @@
             if (isRunning) loop();
         }
 
-        /* --- SPLIT-STAGE 3B CONSOLE --- */
+        /* --- SPLIT-STAGE LIVE 3D WEBGL CONSOLE --- */
         const SIM_MODELS = {
             1: {
                 id: 1,
-                badge: 'Kesit Kinematik & Gerilme İncelemesi • 17.104 STL',
+                badge: 'CANLI 3B WEBGL · ROTAX 912 ULS · 17.104 STL',
                 title: 'Rotax 912 ULS — Boxer-4 Krank & Biyel Montajı',
-                desc: 'CATIA V5 ortamında hazırlanan 13 parçalı (krank mili, 4 biyel, 4 piston, 4 pim) Boxer-4 montajının 4 zamanlı çalışma çevrimini, krank açısına (0°–720°) bağlı hareketini ve yaklaşık gerilme dağılımını gösteren 3B önizleme.',
+                desc: 'CATIA V5 ortamında hazırlanan 13 parçalı (krank mili, 4 biyel, 4 piston, 4 pim) Boxer-4 montajının 4 zamanlı çalışma çevrimini, krank açısına (0°–720°) bağlı hareketini ve yaklaşık gerilme dağılımını gösteren gerçek zamanlı 3B sahne.',
                 metrics: [
                     { lbl: 'Bore / Strok / L', val: '84 / 61 / 109 mm' },
                     { lbl: 'Referans Basınç', val: '~7 MPa (38.79 kN)' },
                     { lbl: 'Ağır Çekim Modu', val: '1/20x (5800 RPM)' }
                 ],
-                btnLabel: '3B Motor Modelini Aç',
-                svg: `
-                    <svg viewBox="0 0 560 170" width="100%" height="100%" aria-hidden="true">
-                        <line x1="20" y1="85" x2="540" y2="85" stroke="rgba(228,228,231,0.12)" stroke-dasharray="5 5"/>
-                        <circle cx="280" cy="85" r="30" fill="none" stroke="rgba(167,139,250,0.45)" stroke-width="1.5"/>
-                        <circle cx="280" cy="85" r="8" fill="#A78BFA"/>
-                        <g class="svg-piston-left">
-                            <rect x="92" y="55" width="46" height="60" rx="6" fill="rgba(124,58,237,0.16)" stroke="#A78BFA" stroke-width="1.5"/>
-                            <line x1="138" y1="85" x2="255" y2="85" stroke="#E4E4E7" stroke-width="2"/>
-                            <text x="115" y="132" text-anchor="middle" fill="#A1A1AA" font-size="10" font-family="JetBrains Mono">SILINDIR 1-3</text>
-                        </g>
-                        <g class="svg-piston-right">
-                            <rect x="422" y="55" width="46" height="60" rx="6" fill="rgba(124,58,237,0.16)" stroke="#A78BFA" stroke-width="1.5"/>
-                            <line x1="305" y1="85" x2="422" y2="85" stroke="#E4E4E7" stroke-width="2"/>
-                            <text x="445" y="132" text-anchor="middle" fill="#A1A1AA" font-size="10" font-family="JetBrains Mono">SILINDIR 2-4</text>
-                        </g>
-                        <text x="280" y="142" text-anchor="middle" fill="#DDD6FE" font-size="10" font-family="JetBrains Mono">0° – 720° 4 ZAMANLI KARSIT PISTON</text>
-                    </svg>`
+                btnLabel: 'Tam Ekran 3B Çözücüde Aç'
             },
             2: {
                 id: 2,
-                badge: 'CATIA GSD Yüzey & Analitik Akış • 97.378 STL',
-                title: 'Audi R8 — Dış Kabuk Yüzey Modeli & Akış Görselleştirme',
-                desc: 'CATIA V5 Generative Shape Design (GSD) pratikleri kapsamında sıfırdan çizilen dış kabuk STL geometrisi (Af = 1.76 m², Sw = 17.03 m²) üzerinden analitik sınır tabaka formülleriyle yaklaşık sürükleme tahmini (Cd ≈ 0.34).',
+                badge: 'CANLI 3B WEBGL · AUDI R8 GSD · 97.378 STL',
+                title: 'Audi R8 — Dış Kabuk Yüzey Modeli & Rüzgar Tüneli',
+                desc: 'CATIA V5 Generative Shape Design (GSD) pratikleri kapsamında sıfırdan çizilen dış kabuk STL geometrisi (Af = 1.76 m², Sw = 17.03 m²) üzerinden gerçek zamanlı 3B rüzgar tüneli ve sürükleme tahmini (Cd ≈ 0.34).',
                 metrics: [
                     { lbl: 'Ön İzdüşüm (Af)', val: '1.76 m²' },
                     { lbl: 'Islak Yüzey (Sw)', val: '17.03 m²' },
                     { lbl: 'Sürükleme (Cd)', val: '≈ 0.34 (Tahmini)' }
                 ],
-                btnLabel: '3B Yüzey & Akış Modelini Aç',
-                svg: `
-                    <svg viewBox="0 0 560 170" width="100%" height="100%" aria-hidden="true">
-                        <path class="svg-flow-dash" d="M 35 64 C 150 64, 210 34, 315 36 C 415 38, 465 56, 525 60" fill="none" stroke="#A78BFA" stroke-width="1.6" stroke-dasharray="10 6"/>
-                        <path class="svg-flow-dash" d="M 35 84 C 140 84, 195 52, 305 52 C 410 52, 468 72, 525 76" fill="none" stroke="rgba(228,228,231,0.4)" stroke-width="1.2" stroke-dasharray="8 6"/>
-                        <path d="M 120 120 L 136 102 C 165 92, 200 88, 224 84 C 258 64, 312 62, 368 74 C 402 82, 428 92, 444 98 L 444 120 Z" fill="rgba(124,58,237,0.16)" stroke="#E4E4E7" stroke-width="1.6"/>
-                        <circle cx="192" cy="122" r="15" fill="#08080C" stroke="#A78BFA" stroke-width="2"/>
-                        <circle cx="384" cy="122" r="15" fill="#08080C" stroke="#A78BFA" stroke-width="2"/>
-                        <line x1="60" y1="138" x2="500" y2="138" stroke="rgba(228,228,231,0.16)"/>
-                        <text x="280" y="156" text-anchor="middle" fill="#DDD6FE" font-size="10" font-family="JetBrains Mono">LAMINAR AKIS CIZGILERI · Cd ≈ 0.34</text>
-                    </svg>`
+                btnLabel: 'Tam Ekran 3B Çözücüde Aç'
             }
         };
 
-        function renderSimStage(modelId) {
-            const panel = document.getElementById('simStagePanel');
+        let liveSimStation = 1;
+        let liveFrameMounted = false;
+
+        function mountLiveSimFrame(stationId) {
+            const frame = document.getElementById('simLiveFrame');
+            const loader = document.getElementById('simFrameLoader');
+            if (!frame) return;
+            if (!liveFrameMounted) {
+                liveFrameMounted = true;
+                frame.addEventListener('load', () => {
+                    if (loader) loader.classList.add('hidden');
+                    try {
+                        frame.contentWindow.postMessage({ type: 'flyToStation', station: liveSimStation }, '*');
+                    } catch (e) {}
+                });
+                frame.src = `studio.html?station=${stationId}&preview=1`;
+            } else {
+                try {
+                    frame.contentWindow.postMessage({ type: 'flyToStation', station: stationId }, '*');
+                } catch (e) {
+                    frame.src = `studio.html?station=${stationId}&preview=1`;
+                }
+            }
+        }
+
+        function renderSimStageMeta(modelId) {
+            liveSimStation = modelId;
+            const metaEl = document.getElementById('simStageMeta');
+            const badgeEl = document.getElementById('simLiveBadge');
             const m = SIM_MODELS[modelId] || SIM_MODELS[1];
-            if (!panel) return;
-            panel.innerHTML = `
+            if (badgeEl) badgeEl.textContent = m.badge;
+            if (!metaEl) return;
+            metaEl.innerHTML = `
                 <div>
-                    <div class="sim-schematic-box">
-                        <span class="sim-schematic-badge">${m.badge}</span>
-                        ${m.svg}
-                    </div>
-                    <h3 class="sim-stage-title" style="margin-top:20px;">${m.title}</h3>
+                    <h3 class="sim-stage-title">${m.title}</h3>
                     <p class="sim-stage-desc">${m.desc}</p>
                 </div>
-                <div>
-                    <div class="sim-metrics-strip">
-                        ${m.metrics.map(item => `
-                            <div>
-                                <div class="sim-m-lbl">${item.lbl}</div>
-                                <div class="sim-m-val">${item.val}</div>
-                            </div>
-                        `).join('')}
-                    </div>
-                    <div class="sim-stage-actions">
-                        <button type="button" class="btn-violet-studio" onclick="openStudioPortal(${m.id})">
-                            <i class="fas fa-cube"></i> ${m.btnLabel}
-                        </button>
-                        <a href="studio.html?model=${m.id}" class="section-link-muted">
-                            Tam Stüdyoda Aç <i class="fas fa-external-link-alt"></i>
-                        </a>
-                    </div>
+                <div class="sim-metrics-strip" style="margin:18px 0;">
+                    ${m.metrics.map(item => `
+                        <div>
+                            <div class="sim-m-lbl">${item.lbl}</div>
+                            <div class="sim-m-val">${item.val}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="sim-stage-actions">
+                    <button type="button" class="btn-violet-studio" onclick="openStudioPortal(${m.id})">
+                        <i class="fas fa-cube"></i> ${m.btnLabel}
+                    </button>
+                    <a href="studio.html?station=${m.id}" class="section-link-muted">
+                        Yeni Sekmede Aç <i class="fas fa-external-link-alt"></i>
+                    </a>
                 </div>`;
         }
 
         function initSimulationConsole() {
             const tabs = document.querySelectorAll('.sim-tab-btn');
+            const labSection = document.getElementById('simulation-lab');
             if (!tabs.length) return;
-            renderSimStage(1);
+            renderSimStageMeta(1);
+
+            if (labSection && 'IntersectionObserver' in window) {
+                const simObserver = new IntersectionObserver((entries, obs) => {
+                    if (entries[0].isIntersecting) {
+                        mountLiveSimFrame(liveSimStation);
+                        obs.disconnect();
+                    }
+                }, { rootMargin: '400px 0px' });
+                simObserver.observe(labSection);
+            } else {
+                mountLiveSimFrame(1);
+            }
+
             tabs.forEach(tab => {
                 tab.addEventListener('click', () => {
+                    const id = parseInt(tab.dataset.simId || '1');
                     tabs.forEach(t => {
                         t.classList.remove('active');
                         t.setAttribute('aria-selected', 'false');
                     });
                     tab.classList.add('active');
                     tab.setAttribute('aria-selected', 'true');
-                    renderSimStage(parseInt(tab.dataset.simId || '1'));
+                    renderSimStageMeta(id);
+                    mountLiveSimFrame(id);
                 });
             });
         }
