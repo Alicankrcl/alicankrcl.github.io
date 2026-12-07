@@ -8,7 +8,7 @@
     <meta name="keywords" content="Alican Karcılı, Otomotiv Mühendisliği, Mekanik Tasarım, Yapısal Analiz, FEA, CATIA V5, SolidWorks, ANSYS Mechanical, Rotax 912 ULS, Audi R8, PAÜTECH Hidromobil">
     <meta name="author" content="Alican Karcılı">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="theme-color" content="#09090B">
+    <meta name="theme-color" content="#070709">
     <link rel="canonical" href="https://alicankarcili.com.tr/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Alican KARCILI | Portfolyo">
@@ -60,25 +60,30 @@
     <link rel="apple-touch-icon" href="logo.png" id="appleTouchIcon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* --- OBSIDIAN BLACK & DEEP VIOLET PORTFOLIO THEME --- */
+        /* --- AERODYNAMIC ATELIER: OBSIDIAN, DEEP VIOLET & BRUSHED TITANIUM --- */
         :root {
-            --bg-main: #09090B;
-            --bg-elevated: #0E0E12;
-            --bg-surface: #121217;
-            --bg-surface-hover: #181820;
-            --border-color: rgba(255, 255, 255, 0.08);
-            --border-subtle: rgba(255, 255, 255, 0.05);
-            --border-highlight: rgba(139, 92, 246, 0.38);
+            --bg-main: #070709;
+            --bg-elevated: #0D0D12;
+            --bg-surface: #111118;
+            --bg-surface-hover: #171722;
+            --titanium: #E4E4E7;
+            --titanium-dim: #A1A1AA;
+            --titanium-muted: #71717A;
+            --border-color: rgba(228, 228, 231, 0.09);
+            --border-subtle: rgba(228, 228, 231, 0.055);
+            --border-titanium: rgba(228, 228, 231, 0.22);
+            --border-highlight: rgba(139, 92, 246, 0.48);
 
-            --primary: #8B5CF6;
+            --primary: #7C3AED;
             --primary-bright: #A78BFA;
-            --primary-deep: #7C3AED;
-            --primary-soft: rgba(139, 92, 246, 0.12);
-            --gradient-1: linear-gradient(125deg, #C4B5FD 0%, #8B5CF6 100%);
+            --primary-lavender: #DDD6FE;
+            --primary-soft: rgba(124, 58, 237, 0.14);
+            --gradient-title: linear-gradient(120deg, #FAFAFA 0%, #D4D4D8 45%, #A78BFA 100%);
+            --gradient-violet: linear-gradient(135deg, #C4B5FD 0%, #7C3AED 100%);
 
             --text-main: #FAFAFA;
             --text-secondary: #A1A1AA;
@@ -88,10 +93,10 @@
             --amber: #F59E0B;
             --danger: #F87171;
 
-            --header-bg: rgba(9, 9, 11, 0.84);
-            --radius-lg: 12px;
+            --header-bg: rgba(7, 7, 9, 0.78);
+            --radius-lg: 14px;
             --radius-md: 8px;
-            --transition-smooth: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-smooth: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         * {
@@ -118,8 +123,8 @@
 
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: var(--bg-main); }
-        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+        ::-webkit-scrollbar-thumb { background: rgba(228, 228, 231, 0.14); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-bright); }
 
         a { color: inherit; text-decoration: none; }
 
@@ -128,18 +133,22 @@
             inset: 0;
             pointer-events: none;
             z-index: 0;
-            background: radial-gradient(ellipse 68% 42% at 50% -12%, rgba(139, 92, 246, 0.16), transparent 72%);
+            background:
+                radial-gradient(ellipse 68% 42% at 50% -12%, rgba(124, 58, 237, 0.18), transparent 72%),
+                radial-gradient(ellipse 46% 36% at 88% 36%, rgba(167, 139, 250, 0.055), transparent 70%);
         }
 
         .scroll-progress-bar {
             position: fixed;
             top: 0;
             left: 0;
-            width: 0%;
+            width: 100%;
             height: 2px;
-            background: var(--gradient-1);
+            background: var(--gradient-violet);
+            transform-origin: 0 50%;
+            transform: scaleX(0);
             z-index: 9999;
-            transition: width 0.08s linear;
+            pointer-events: none;
         }
 
         /* --- NAVIGATION --- */
@@ -151,19 +160,19 @@
             height: 70px;
             z-index: 1000;
             background: var(--header-bg);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            transition: var(--transition-smooth);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
         }
 
         header.scrolled {
-            background: rgba(9, 9, 11, 0.94);
-            border-bottom-color: rgba(255, 255, 255, 0.09);
+            background: rgba(7, 7, 9, 0.94);
+            border-bottom-color: rgba(228, 228, 231, 0.11);
         }
 
         nav {
-            max-width: 1120px;
+            max-width: 1180px;
             height: 100%;
             margin: 0 auto;
             padding: 0 28px;
@@ -175,28 +184,29 @@
         .logo {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
             font-size: 1rem;
             letter-spacing: -0.02em;
             color: var(--text-main);
         }
 
         .logo-text {
+            font-family: 'Syne', sans-serif;
             display: inline-flex;
             align-items: baseline;
-            gap: 5px;
+            gap: 6px;
         }
 
         .logo-text .first-name {
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text-main);
         }
 
         .logo-text .last-name {
-            font-weight: 500;
-            color: var(--text-secondary);
-            letter-spacing: 0.03em;
-            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--titanium-dim);
+            letter-spacing: 0.04em;
+            font-size: 0.88rem;
         }
 
         .nav-actions {
@@ -213,7 +223,7 @@
         }
 
         .nav-links a {
-            font-size: 0.875rem;
+            font-size: 0.86rem;
             font-weight: 500;
             color: var(--text-secondary);
             transition: color 0.2s ease;
@@ -233,12 +243,12 @@
             right: 0;
             bottom: -1px;
             height: 1.5px;
-            background: var(--primary);
+            background: var(--primary-bright);
             border-radius: 2px;
         }
 
         .nav-links a.nav-3d-link {
-            color: var(--primary-bright);
+            color: var(--primary-lavender);
         }
 
         .menu-toggle {
@@ -255,31 +265,162 @@
             font-size: 1rem;
         }
 
-        /* --- LAYOUT & SECTIONS --- */
+        /* --- VERNIER CALIPER RAIL (DESKTOP) --- */
+        .vernier-rail {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 820;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+            user-select: none;
+        }
+
+        .vernier-readout {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+            font-size: 0.68rem;
+            color: var(--primary-lavender);
+            background: rgba(17, 17, 24, 0.88);
+            border: 1px solid rgba(167, 139, 250, 0.28);
+            padding: 3px 8px;
+            border-radius: 5px;
+            letter-spacing: 0.04em;
+        }
+
+        .vernier-body {
+            position: relative;
+            display: flex;
+            align-items: stretch;
+            gap: 10px;
+            padding: 10px 8px;
+            border-radius: 10px;
+            background: rgba(13, 13, 18, 0.72);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .vernier-chapters {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .vernier-btn {
+            background: transparent;
+            border: none;
+            color: var(--titanium-muted);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.66rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 2px 0;
+            transition: color 0.2s ease;
+        }
+
+        .vernier-btn-label {
+            opacity: 0;
+            transform: translateX(4px);
+            transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .vernier-rail:hover .vernier-btn-label,
+        .vernier-btn.active .vernier-btn-label {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .vernier-btn.active .vernier-btn-label,
+        .vernier-btn:hover .vernier-btn-label {
+            color: var(--text-main);
+        }
+
+        .vernier-dot {
+            width: 8px;
+            height: 2px;
+            background: rgba(228, 228, 231, 0.26);
+            border-radius: 2px;
+            transition: width 0.2s ease, background-color 0.2s ease;
+        }
+
+        .vernier-btn.active .vernier-dot {
+            width: 16px;
+            background: var(--primary-bright);
+        }
+
+        .vernier-scale-track {
+            width: 12px;
+            border-left: 1px solid rgba(228, 228, 231, 0.14);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vernier-ticks {
+            position: absolute;
+            inset: -40px 0;
+            background-image: repeating-linear-gradient(
+                to bottom,
+                rgba(228, 228, 231, 0.38) 0px,
+                rgba(228, 228, 231, 0.38) 1px,
+                transparent 1px,
+                transparent 6px
+            );
+            opacity: 0.55;
+        }
+
+        @keyframes vernierSlideTicks {
+            from { transform: translateY(0); }
+            to { transform: translateY(-36px); }
+        }
+
+        @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+            @media (prefers-reduced-motion: no-preference) {
+                .vernier-ticks {
+                    animation: vernierSlideTicks auto linear both;
+                    animation-timeline: scroll(root block);
+                    animation-range: 0% 100%;
+                }
+            }
+        }
+
+        /* --- MAIN & SECTIONS --- */
         main {
             position: relative;
             z-index: 1;
         }
 
-        section {
-            max-width: 1120px;
+        section:not(#home) {
+            max-width: 1180px;
             margin: 0 auto;
             padding: 88px 28px;
         }
 
         .reveal {
-            opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 1;
+            transform: none;
         }
 
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
+        @media (prefers-reduced-motion: no-preference) {
+            .reveal {
+                opacity: 0;
+                transform: translateY(18px);
+                transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            .reveal.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .section-header {
-            margin-bottom: 36px;
+            margin-bottom: 34px;
         }
 
         .section-header-row {
@@ -288,7 +429,7 @@
             align-items: flex-end;
             gap: 20px;
             flex-wrap: wrap;
-            margin-bottom: 36px;
+            margin-bottom: 32px;
         }
 
         .section-header-row .section-header {
@@ -301,24 +442,25 @@
             font-size: 0.72rem;
             font-weight: 500;
             color: var(--primary-bright);
-            letter-spacing: 0.08em;
+            letter-spacing: 0.09em;
             text-transform: uppercase;
             margin-bottom: 8px;
         }
 
         .section-title {
-            font-size: clamp(1.7rem, 3vw, 2.25rem);
-            font-weight: 600;
-            letter-spacing: -0.025em;
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
             color: var(--text-main);
-            line-height: 1.18;
+            line-height: 1.14;
         }
 
         .section-sub {
             margin-top: 8px;
             font-size: 0.94rem;
             color: var(--text-secondary);
-            max-width: 580px;
+            max-width: 600px;
         }
 
         .section-link-muted {
@@ -328,7 +470,7 @@
             font-size: 0.84rem;
             font-weight: 500;
             color: var(--text-secondary);
-            padding: 8px 14px;
+            padding: 9px 15px;
             border-radius: var(--radius-md);
             border: 1px solid var(--border-color);
             background: var(--bg-surface);
@@ -341,14 +483,48 @@
             background: var(--bg-surface-hover);
         }
 
-        /* --- HERO --- */
+        /* --- HERO: WIND-TUNNEL STREAMLINE STAGE --- */
+        .hero-stage-wrap {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        #windTunnelCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.92;
+        }
+
+        .hero-vignette-mask {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            background:
+                linear-gradient(90deg, rgba(7, 7, 9, 0.82) 0%, rgba(7, 7, 9, 0.42) 48%, rgba(7, 7, 9, 0.16) 100%),
+                linear-gradient(180deg, rgba(7, 7, 9, 0.2) 0%, rgba(7, 7, 9, 0) 65%, rgba(7, 7, 9, 0.95) 100%);
+        }
+
         #home {
-            padding-top: 146px;
-            padding-bottom: 72px;
+            position: relative;
+            z-index: 2;
+            max-width: 1180px;
+            margin: 0 auto;
+            min-height: min(90vh, 840px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 130px 28px 56px;
         }
 
         .hero-editorial {
-            max-width: 780px;
+            max-width: 740px;
         }
 
         .hero-eyebrow {
@@ -357,7 +533,7 @@
             gap: 10px;
             font-size: 0.84rem;
             font-weight: 500;
-            color: var(--text-secondary);
+            color: var(--titanium-dim);
             margin-bottom: 20px;
         }
 
@@ -365,22 +541,23 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: var(--primary);
-            box-shadow: 0 0 12px rgba(139, 92, 246, 0.75);
+            background: var(--primary-bright);
+            box-shadow: 0 0 12px rgba(167, 139, 250, 0.85);
             flex-shrink: 0;
         }
 
         .hero-title {
-            font-size: clamp(2.35rem, 5.2vw, 3.65rem);
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2.4rem, 5.4vw, 4rem);
             font-weight: 700;
             letter-spacing: -0.035em;
-            line-height: 1.08;
+            line-height: 1.05;
             color: var(--text-main);
             margin-bottom: 18px;
         }
 
         .hero-accent {
-            background: var(--gradient-1);
+            background: var(--gradient-title);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -389,16 +566,16 @@
         .hero-discipline {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.82rem;
-            color: var(--primary-bright);
+            color: var(--primary-lavender);
             margin-bottom: 18px;
-            letter-spacing: 0.01em;
+            letter-spacing: 0.015em;
         }
 
         .hero-desc {
             font-size: 1.02rem;
             color: var(--text-secondary);
-            line-height: 1.74;
-            max-width: 630px;
+            line-height: 1.75;
+            max-width: 620px;
             margin-bottom: 32px;
         }
 
@@ -431,15 +608,15 @@
         }
 
         .btn-primary:hover {
-            background: var(--primary-deep);
-            border-color: var(--primary-deep);
+            background: #6D28D9;
+            border-color: #6D28D9;
             transform: translateY(-1px);
         }
 
         .btn-cv {
-            background: var(--bg-surface);
+            background: rgba(17, 17, 24, 0.85);
             color: var(--text-main);
-            border-color: rgba(255, 255, 255, 0.12);
+            border-color: var(--border-titanium);
         }
 
         .btn-cv:hover {
@@ -448,28 +625,37 @@
         }
 
         .btn-outline {
-            background: transparent;
+            background: rgba(7, 7, 9, 0.45);
             color: var(--text-secondary);
             border-color: var(--border-color);
         }
 
         .btn-outline:hover {
             color: var(--text-main);
-            border-color: rgba(255, 255, 255, 0.22);
-            background: rgba(255, 255, 255, 0.03);
+            border-color: var(--border-titanium);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .hero-bottom-bar {
+            margin-top: 56px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 28px;
+            flex-wrap: wrap;
         }
 
         .hero-meta-strip {
-            margin-top: 56px;
-            padding-top: 26px;
-            border-top: 1px solid var(--border-color);
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(4, minmax(130px, 1fr));
             gap: 24px;
+            flex: 1;
         }
 
         .meta-cell-lbl {
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             color: var(--text-muted);
             margin-bottom: 4px;
         }
@@ -477,21 +663,84 @@
         .meta-cell-val {
             font-family: 'JetBrains Mono', monospace;
             font-variant-numeric: tabular-nums;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 500;
-            color: var(--text-main);
+            color: var(--titanium);
         }
 
-        /* --- PROJECTS SECTION --- */
+        .hero-flow-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 8px;
+            border-radius: 8px;
+            background: rgba(17, 17, 24, 0.86);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .flow-ctrl-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            padding: 0 6px;
+        }
+
+        .flow-speed-btn,
+        .flow-toggle-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            padding: 4px 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .flow-speed-btn:hover,
+        .flow-toggle-btn:hover {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .flow-speed-btn.active {
+            color: var(--primary-lavender);
+            background: var(--primary-soft);
+            border-color: rgba(139, 92, 246, 0.35);
+        }
+
+        .flow-toggle-btn {
+            border-left: 1px solid var(--border-color);
+            border-radius: 0 5px 5px 0;
+            padding-left: 10px;
+            margin-left: 2px;
+            color: var(--titanium);
+        }
+
+        /* --- EXPANDING CINEMATIC PROJECT SHOWCASE --- */
         .projects-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
             margin-bottom: 28px;
             border-bottom: 1px solid var(--border-color);
+        }
+
+        .projects-toolbar-left {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
         }
 
         .filter-pills {
             display: flex;
             flex-wrap: wrap;
-            gap: 24px;
+            gap: 22px;
         }
 
         .filter-btn {
@@ -514,51 +763,232 @@
 
         .filter-btn.active {
             color: var(--text-main);
-            border-bottom-color: var(--primary);
+            border-bottom-color: var(--primary-bright);
         }
 
+        .skill-filter-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--primary-soft);
+            border: 1px solid var(--border-highlight);
+            color: var(--primary-lavender);
+            font-size: 0.76rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 4px;
+        }
+
+        .skill-filter-chip:hover {
+            background: var(--primary);
+            color: #FAFAFA;
+        }
+
+        .view-mode-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px;
+            border-radius: 7px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            margin-bottom: 6px;
+        }
+
+        .view-mode-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.76rem;
+            font-weight: 500;
+            padding: 5px 11px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .view-mode-btn.active {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+        }
+
+        /* Showcase Mode (Desktop Accordion Stage) */
         .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
         }
 
-        .project-card {
+        .showcase-row {
+            display: flex;
+            gap: 14px;
+            height: 490px;
+        }
+
+        .projects-grid.showcase-mode .project-card {
+            position: relative;
+            flex: 0.68;
+            min-width: 0;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            background: var(--bg-surface);
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.35s ease;
+        }
+
+        .projects-grid.showcase-mode .project-card:focus-visible {
+            outline: 2px solid var(--primary-bright);
+            outline-offset: 2px;
+        }
+
+        .projects-grid.showcase-mode .project-card.is-expanded {
+            flex: 2.95;
+            cursor: default;
+            border-color: var(--border-highlight);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        .projects-grid.showcase-mode .project-image-slider {
+            position: relative;
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            background: #09090D;
+            overflow: hidden;
+        }
+
+        .projects-grid.showcase-mode .project-card.is-expanded .project-image-slider {
+            cursor: pointer;
+        }
+
+        .projects-grid.showcase-mode .project-image-slider::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(7,7,9,0.08) 0%, rgba(7,7,9,0.22) 55%, rgba(7,7,9,0.88) 100%);
+            z-index: 1;
+        }
+
+        .collapsed-plate {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 16px;
+            z-index: 4;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .projects-grid.showcase-mode .project-card.is-expanded .collapsed-plate {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        .collapsed-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.66rem;
+            color: var(--primary-lavender);
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .collapsed-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.25;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .projects-grid.showcase-mode .project-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            padding: 0 24px;
+            background: var(--bg-surface);
+            border-top: 1px solid transparent;
+            transition: max-height 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, padding 0.4s ease;
+        }
+
+        .projects-grid.showcase-mode .project-card.is-expanded .project-content {
+            max-height: 290px;
+            opacity: 1;
+            padding: 20px 24px 22px;
+            border-top-color: var(--border-subtle);
+        }
+
+        .projects-grid.showcase-mode .project-card:not(.is-expanded) .slider-nav,
+        .projects-grid.showcase-mode .project-card:not(.is-expanded) .slider-dots,
+        .projects-grid.showcase-mode .project-card:not(.is-expanded) .expand-hint,
+        .projects-grid.showcase-mode .project-card:not(.is-expanded) .slider-counter {
+            display: none;
+        }
+
+        /* List Mode (Horizontal Editorial Rows) */
+        .projects-grid.list-mode .project-card {
+            display: grid;
+            grid-template-columns: 360px 1fr;
             background: var(--bg-surface);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
             overflow: hidden;
-            display: flex;
-            flex-direction: column;
             transition: var(--transition-smooth);
         }
 
-        .project-card:hover {
+        .projects-grid.list-mode .project-card:hover {
             border-color: var(--border-highlight);
-            transform: translateY(-2px);
             background: var(--bg-surface-hover);
         }
 
-        .project-image-slider {
+        .projects-grid.list-mode .collapsed-plate {
+            display: none;
+        }
+
+        .projects-grid.list-mode .project-image-slider {
             position: relative;
             width: 100%;
-            aspect-ratio: 16 / 10;
-            background: #0B0B0F;
-            border-bottom: 1px solid var(--border-subtle);
+            min-height: 235px;
+            background: #09090D;
+            border-right: 1px solid var(--border-subtle);
             overflow: hidden;
             cursor: pointer;
         }
 
+        .projects-grid.list-mode .project-content {
+            padding: 24px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Shared Card Internals */
         .project-image-slider img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .project-card:hover .project-image-slider img {
-            transform: scale(1.02);
+        .project-card.is-expanded .project-image-slider:hover img,
+        .projects-grid.list-mode .project-image-slider:hover img {
+            transform: scale(1.025);
         }
 
         .slider-counter {
@@ -568,8 +998,8 @@
             z-index: 4;
             padding: 3px 9px;
             border-radius: 6px;
-            background: rgba(9, 9, 11, 0.78);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(7, 7, 9, 0.78);
+            border: 1px solid rgba(228, 228, 231, 0.14);
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.68rem;
             color: var(--text-main);
@@ -582,8 +1012,8 @@
             z-index: 4;
             padding: 4px 10px;
             border-radius: 6px;
-            background: rgba(9, 9, 11, 0.78);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(7, 7, 9, 0.78);
+            border: 1px solid rgba(228, 228, 231, 0.14);
             font-size: 0.72rem;
             font-weight: 500;
             color: var(--text-secondary);
@@ -606,7 +1036,7 @@
             pointer-events: none;
             opacity: 0;
             transition: opacity 0.2s ease;
-            z-index: 3;
+            z-index: 4;
         }
 
         .project-image-slider:hover .slider-nav {
@@ -615,11 +1045,11 @@
 
         .slider-btn {
             pointer-events: auto;
-            width: 32px;
-            height: 32px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            background: rgba(9, 9, 11, 0.8);
+            border: 1px solid rgba(228, 228, 231, 0.22);
+            background: rgba(7, 7, 9, 0.82);
             color: var(--text-main);
             display: flex;
             align-items: center;
@@ -636,12 +1066,12 @@
 
         .slider-dots {
             position: absolute;
-            bottom: 10px;
+            bottom: 12px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
             gap: 6px;
-            z-index: 3;
+            z-index: 4;
         }
 
         .slider-dot {
@@ -667,21 +1097,21 @@
             align-items: center;
             justify-content: center;
             gap: 12px;
-            background: radial-gradient(circle at 50% 40%, rgba(139, 92, 246, 0.14), rgba(9, 9, 11, 0.96) 72%);
+            background: radial-gradient(circle at 50% 38%, rgba(124, 58, 237, 0.16), rgba(7, 7, 9, 0.96) 74%);
             padding: 20px;
             text-align: center;
         }
 
         .tech-blueprint-icon {
-            width: 48px;
-            height: 48px;
+            width: 50px;
+            height: 50px;
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
             background: var(--primary-soft);
-            border: 1px solid rgba(139, 92, 246, 0.28);
-            color: var(--primary-bright);
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            color: var(--primary-lavender);
             font-size: 1.2rem;
         }
 
@@ -692,36 +1122,29 @@
             color: var(--text-secondary);
         }
 
-        .project-content {
-            padding: 22px 24px 24px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-
         .project-tags {
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .tag {
             font-size: 0.72rem;
             font-weight: 500;
-            color: var(--text-secondary);
-            background: rgba(255, 255, 255, 0.045);
-            border: 1px solid rgba(255, 255, 255, 0.07);
+            color: var(--titanium-dim);
+            background: rgba(228, 228, 231, 0.05);
+            border: 1px solid rgba(228, 228, 231, 0.08);
             padding: 3px 9px;
             border-radius: 6px;
         }
 
         .project-title {
-            font-size: 1.1rem;
+            font-size: 1.12rem;
             font-weight: 600;
             color: var(--text-main);
             letter-spacing: -0.015em;
-            margin-bottom: 8px;
+            margin-bottom: 7px;
             line-height: 1.35;
         }
 
@@ -729,8 +1152,7 @@
             font-size: 0.89rem;
             color: var(--text-secondary);
             line-height: 1.62;
-            margin-bottom: 20px;
-            flex: 1;
+            margin-bottom: 16px;
         }
 
         .project-footer {
@@ -739,7 +1161,7 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 10px;
-            padding-top: 14px;
+            padding-top: 12px;
             border-top: 1px solid var(--border-subtle);
         }
 
@@ -747,7 +1169,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            font-size: 0.74rem;
+            font-size: 0.73rem;
             font-weight: 500;
             padding: 3px 9px;
             border-radius: 999px;
@@ -762,9 +1184,9 @@
         .status-badge.in-progress,
         .status-badge.design-verified,
         .status-badge.manufacturing {
-            color: var(--primary-bright);
+            color: var(--primary-lavender);
             background: var(--primary-soft);
-            border: 1px solid rgba(139, 92, 246, 0.28);
+            border: 1px solid rgba(139, 92, 246, 0.3);
         }
 
         .project-actions-group {
@@ -792,14 +1214,14 @@
 
         .project-detail-btn:hover {
             color: var(--text-main);
-            border-color: rgba(255, 255, 255, 0.2);
+            border-color: var(--border-titanium);
             background: rgba(255, 255, 255, 0.04);
         }
 
         .project-detail-btn.btn-3d {
-            color: #DDD6FE;
-            background: rgba(139, 92, 246, 0.14);
-            border-color: rgba(139, 92, 246, 0.35);
+            color: var(--primary-lavender);
+            background: var(--primary-soft);
+            border-color: rgba(139, 92, 246, 0.36);
         }
 
         .project-detail-btn.btn-3d:hover {
@@ -809,16 +1231,22 @@
         }
 
         .project-detail-btn.btn-report {
-            color: var(--text-main);
-            border-color: rgba(255, 255, 255, 0.14);
+            color: var(--titanium);
+            border-color: rgba(228, 228, 231, 0.16);
         }
 
         .project-detail-btn.btn-report:hover {
             border-color: var(--primary-bright);
-            color: var(--primary-bright);
+            color: var(--primary-lavender);
         }
 
         /* Skeleton Loading */
+        .skeleton-grid-fallback {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
         .skeleton-card {
             background: var(--bg-surface);
             border: 1px solid var(--border-color);
@@ -830,9 +1258,15 @@
             height: 12px;
             border-radius: 6px;
             margin-bottom: 12px;
-            background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
-            background-size: 200% 100%;
-            animation: shimmer 1.6s infinite linear;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .skeleton-line {
+                background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.09) 50%, rgba(255,255,255,0.04) 75%);
+                background-size: 200% 100%;
+                animation: shimmer 1.6s infinite linear;
+            }
         }
 
         @keyframes shimmer {
@@ -840,61 +1274,130 @@
             100% { background-position: -200% 0; }
         }
 
-        /* --- 3D INTERACTIVE INSPECTION SECTION --- */
-        .sim-stations-grid {
+        /* --- SPLIT-STAGE 3B CONSOLE --- */
+        .sim-console {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 24px;
-        }
-
-        .sim-station-card {
-            background: var(--bg-surface);
+            grid-template-columns: 330px 1fr;
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
-            padding: 28px;
+            background: var(--bg-surface);
+            overflow: hidden;
+        }
+
+        .sim-selector-rail {
+            border-right: 1px solid var(--border-color);
+            background: var(--bg-elevated);
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            transition: var(--transition-smooth);
         }
 
-        .sim-station-card:hover {
-            border-color: var(--border-highlight);
-            background: var(--bg-surface-hover);
+        .sim-tab-btn {
+            text-align: left;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-subtle);
+            border-left: 3px solid transparent;
+            padding: 24px 22px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-left-color 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
-        .sim-st-head {
+        .sim-tab-btn:hover {
+            background: rgba(255, 255, 255, 0.025);
+        }
+
+        .sim-tab-btn.active {
+            background: rgba(124, 58, 237, 0.08);
+            border-left-color: var(--primary-bright);
+        }
+
+        .sim-tab-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 14px;
+            gap: 8px;
         }
 
-        .sim-st-id {
+        .sim-tab-code {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             color: var(--primary-bright);
-            letter-spacing: 0.04em;
+            letter-spacing: 0.05em;
         }
 
-        .sim-st-tri {
+        .sim-tab-tri {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             color: var(--text-muted);
         }
 
-        .sim-station-card h3 {
-            font-size: 1.12rem;
+        .sim-tab-title {
+            font-size: 1rem;
             font-weight: 600;
             color: var(--text-main);
-            letter-spacing: -0.015em;
-            margin-bottom: 10px;
             line-height: 1.35;
         }
 
-        .sim-station-card p {
-            font-size: 0.89rem;
+        .sim-tab-sub {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.48;
+        }
+
+        .sim-rail-note {
+            margin-top: auto;
+            padding: 20px 22px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        .sim-stage-viewport {
+            padding: 30px 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 22px;
+            background: radial-gradient(circle at 75% 24%, rgba(124, 58, 237, 0.11), transparent 64%);
+        }
+
+        .sim-schematic-box {
+            width: 100%;
+            height: 210px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: #08080C;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            padding: 12px 20px;
+        }
+
+        .sim-schematic-badge {
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--titanium-dim);
+        }
+
+        .sim-stage-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.32rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .sim-stage-desc {
+            font-size: 0.91rem;
             color: var(--text-secondary);
             line-height: 1.66;
         }
@@ -902,9 +1405,8 @@
         .sim-metrics-strip {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px;
-            margin: 22px 0 24px;
-            padding: 14px 0;
+            gap: 16px;
+            padding: 16px 0;
             border-top: 1px solid var(--border-subtle);
             border-bottom: 1px solid var(--border-subtle);
         }
@@ -918,9 +1420,16 @@
         .sim-m-val {
             font-family: 'JetBrains Mono', monospace;
             font-variant-numeric: tabular-nums;
-            font-size: 0.8rem;
+            font-size: 0.84rem;
             font-weight: 500;
-            color: var(--text-main);
+            color: var(--titanium);
+        }
+
+        .sim-stage-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
         }
 
         .btn-violet-studio {
@@ -928,23 +1437,40 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            width: 100%;
-            padding: 11px 18px;
+            padding: 11px 22px;
             border-radius: var(--radius-md);
-            border: 1px solid rgba(139, 92, 246, 0.4);
-            background: rgba(139, 92, 246, 0.14);
-            color: #EDE9FE;
+            border: 1px solid var(--primary);
+            background: var(--primary);
+            color: #FAFAFA;
             font-family: inherit;
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             font-weight: 500;
             cursor: pointer;
             transition: var(--transition-smooth);
         }
 
         .btn-violet-studio:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: #FAFAFA;
+            background: #6D28D9;
+            border-color: #6D28D9;
+            transform: translateY(-1px);
+        }
+
+        @keyframes pistonOscillateL {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-16px); }
+        }
+        @keyframes pistonOscillateR {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(16px); }
+        }
+        @keyframes flowDashMove {
+            to { stroke-dashoffset: -48; }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .svg-piston-left { animation: pistonOscillateL 1.8s ease-in-out infinite; }
+            .svg-piston-right { animation: pistonOscillateR 1.8s ease-in-out infinite; }
+            .svg-flow-dash { animation: flowDashMove 2.2s linear infinite; }
         }
 
         /* --- ABOUT SECTION --- */
@@ -973,7 +1499,7 @@
 
         .highlight-card {
             padding-left: 14px;
-            border-left: 2px solid rgba(139, 92, 246, 0.55);
+            border-left: 2px solid rgba(167, 139, 250, 0.55);
         }
 
         .highlight-card i {
@@ -1017,8 +1543,9 @@
         }
 
         .profile-card-name {
-            font-size: 1.25rem;
-            font-weight: 600;
+            font-family: 'Syne', sans-serif;
+            font-size: 1.32rem;
+            font-weight: 700;
             color: var(--text-main);
             letter-spacing: -0.02em;
         }
@@ -1059,14 +1586,14 @@
             font-variant-numeric: tabular-nums;
             font-size: 0.82rem;
             font-weight: 500;
-            color: var(--text-main);
+            color: var(--titanium);
             text-align: right;
         }
 
-        /* --- SKILLS SECTION --- */
+        /* --- SKILLS SECTION (INTERACTIVE PROJECT LINKING) --- */
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
             gap: 12px;
         }
 
@@ -1078,20 +1605,28 @@
             display: flex;
             align-items: center;
             gap: 14px;
+            cursor: pointer;
             transition: var(--transition-smooth);
+            position: relative;
         }
 
         .skill-card:hover {
             border-color: var(--border-highlight);
             background: var(--bg-surface-hover);
+            transform: translateY(-1px);
+        }
+
+        .skill-card.active-filter {
+            border-color: var(--primary-bright);
+            background: var(--primary-soft);
         }
 
         .skill-icon {
             width: 38px;
             height: 38px;
             border-radius: 8px;
-            background: rgba(139, 92, 246, 0.1);
-            border: 1px solid rgba(139, 92, 246, 0.22);
+            background: rgba(124, 58, 237, 0.12);
+            border: 1px solid rgba(167, 139, 250, 0.25);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1106,6 +1641,11 @@
             object-fit: contain;
         }
 
+        .skill-card-text {
+            flex: 1;
+            min-width: 0;
+        }
+
         .skill-card-text h3 {
             font-size: 0.9rem;
             font-weight: 600;
@@ -1114,9 +1654,23 @@
         }
 
         .skill-card-text p {
-            font-size: 0.78rem;
+            font-size: 0.77rem;
             color: var(--text-muted);
             margin-top: 2px;
+        }
+
+        .skill-link-arrow {
+            font-size: 0.74rem;
+            color: var(--primary-bright);
+            opacity: 0;
+            transform: translateX(-4px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .skill-card:hover .skill-link-arrow,
+        .skill-card.active-filter .skill-link-arrow {
+            opacity: 1;
+            transform: translateX(0);
         }
 
         /* --- CONTACT SECTION --- */
@@ -1140,8 +1694,9 @@
         }
 
         .contact-info h2 {
-            font-size: clamp(1.35rem, 2.2vw, 1.8rem);
-            font-weight: 600;
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+            font-weight: 700;
             letter-spacing: -0.02em;
             color: var(--text-main);
             margin-bottom: 12px;
@@ -1242,7 +1797,7 @@
         .form-control {
             width: 100%;
             background: var(--bg-main);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(228, 228, 231, 0.12);
             border-radius: var(--radius-md);
             padding: 11px 14px;
             color: var(--text-main);
@@ -1253,8 +1808,8 @@
 
         .form-control:focus {
             outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
+            border-color: var(--primary-bright);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.22);
         }
 
         textarea.form-control {
@@ -1287,7 +1842,7 @@
         .project-modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(4, 4, 7, 0.82);
+            background: rgba(4, 4, 7, 0.84);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             z-index: 2200;
@@ -1317,7 +1872,7 @@
             position: relative;
             width: 100%;
             height: 400px;
-            background: #070709;
+            background: #060609;
             border-bottom: 1px solid var(--border-subtle);
             display: flex;
             align-items: center;
@@ -1338,8 +1893,8 @@
             width: 36px;
             height: 36px;
             border-radius: 8px;
-            background: rgba(9, 9, 11, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(7, 7, 9, 0.85);
+            border: 1px solid rgba(228, 228, 231, 0.18);
             color: var(--text-main);
             cursor: pointer;
             display: inline-flex;
@@ -1382,7 +1937,7 @@
             max-width: 1120px;
             height: 88vh;
             background: var(--bg-main);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(228, 228, 231, 0.14);
             border-radius: 14px;
             overflow: hidden;
             display: flex;
@@ -1410,8 +1965,8 @@
         .cad-security-pill {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.66rem;
-            color: #DDD6FE;
-            background: rgba(139, 92, 246, 0.14);
+            color: var(--primary-lavender);
+            background: var(--primary-soft);
             border: 1px solid rgba(139, 92, 246, 0.35);
             padding: 4px 10px;
             border-radius: 999px;
@@ -1427,7 +1982,7 @@
             position: relative;
             flex: 1;
             min-height: 0;
-            background: #070709;
+            background: #060609;
         }
 
         #cadCanvasContainer {
@@ -1448,10 +2003,10 @@
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.7rem;
             color: var(--text-secondary);
-            background: rgba(9, 9, 11, 0.72);
+            background: rgba(7, 7, 9, 0.74);
             padding: 5px 10px;
             border-radius: 6px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(228, 228, 231, 0.1);
             width: fit-content;
         }
 
@@ -1500,7 +2055,7 @@
         .cad-ctrl-btn:hover,
         .cad-ctrl-btn.active {
             color: var(--text-main);
-            border-color: var(--primary);
+            border-color: var(--primary-bright);
             background: var(--primary-soft);
         }
 
@@ -1565,8 +2120,8 @@
         }
 
         .report-table th {
-            background: rgba(139, 92, 246, 0.12);
-            color: #DDD6FE;
+            background: rgba(124, 58, 237, 0.14);
+            color: var(--primary-lavender);
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.7rem;
             text-transform: uppercase;
@@ -1590,7 +2145,7 @@
 
         .report-eq-box {
             background: var(--bg-main);
-            border-left: 3px solid var(--primary);
+            border-left: 3px solid var(--primary-bright);
             border-radius: 8px;
             padding: 12px 14px;
             font-family: 'JetBrains Mono', monospace;
@@ -1615,13 +2170,13 @@
             width: 96vw;
             max-width: 1460px;
             height: 92vh;
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(228, 228, 231, 0.14);
             border-radius: 14px;
             background: var(--bg-main);
             color: var(--text-main);
             padding: 0;
             overflow: hidden;
-            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
         }
 
         dialog#studioPortalDialog[open] {
@@ -1685,7 +2240,7 @@
 
         .back-to-top:hover {
             color: var(--text-main);
-            border-color: var(--primary);
+            border-color: var(--primary-bright);
         }
 
         .toast-notification {
@@ -1720,19 +2275,73 @@
         }
 
         .footer-inner {
-            max-width: 1120px;
+            max-width: 1180px;
             margin: 0 auto;
             font-size: 0.82rem;
             color: var(--text-muted);
         }
 
         /* --- RESPONSIVE --- */
+        @media (max-width: 1240px) {
+            .vernier-rail {
+                display: none;
+            }
+        }
+
         @media (max-width: 960px) {
-            .projects-grid,
-            .sim-stations-grid,
+            .showcase-row {
+                flex-direction: column;
+                height: auto;
+                gap: 20px;
+            }
+
+            .projects-grid.showcase-mode .project-card {
+                flex: none;
+                cursor: default;
+            }
+
+            .projects-grid.showcase-mode .project-image-slider {
+                aspect-ratio: 16 / 10;
+                min-height: 210px;
+            }
+
+            .projects-grid.showcase-mode .collapsed-plate {
+                display: none;
+            }
+
+            .projects-grid.showcase-mode .project-content {
+                max-height: none;
+                opacity: 1;
+                padding: 20px 22px 22px;
+                border-top-color: var(--border-subtle);
+            }
+
+            .projects-grid.showcase-mode .project-card:not(.is-expanded) .slider-nav,
+            .projects-grid.showcase-mode .project-card:not(.is-expanded) .slider-dots,
+            .projects-grid.showcase-mode .project-card:not(.is-expanded) .expand-hint,
+            .projects-grid.showcase-mode .project-card:not(.is-expanded) .slider-counter {
+                display: flex;
+            }
+
+            .projects-grid.list-mode .project-card {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid.list-mode .project-image-slider {
+                aspect-ratio: 16 / 10;
+                border-right: none;
+                border-bottom: 1px solid var(--border-subtle);
+            }
+
+            .sim-console,
             .about-grid,
             .contact-wrapper {
                 grid-template-columns: 1fr;
+            }
+
+            .sim-selector-rail {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
             }
 
             .hero-meta-strip {
@@ -1741,7 +2350,7 @@
         }
 
         @media (max-width: 768px) {
-            section {
+            section:not(#home) {
                 padding: 64px 20px;
             }
 
@@ -1750,7 +2359,8 @@
             }
 
             #home {
-                padding-top: 120px;
+                padding: 112px 20px 48px;
+                min-height: auto;
             }
 
             .menu-toggle {
@@ -1762,7 +2372,7 @@
                 top: 70px;
                 left: 0;
                 right: 0;
-                background: rgba(9, 9, 11, 0.97);
+                background: rgba(7, 7, 9, 0.97);
                 border-bottom: 1px solid var(--border-color);
                 flex-direction: column;
                 align-items: flex-start;
@@ -1781,12 +2391,17 @@
             }
 
             .about-highlights,
-            .sim-metrics-strip {
+            .sim-metrics-strip,
+            .skeleton-grid-fallback {
                 grid-template-columns: 1fr;
             }
 
             .contact-wrapper {
                 padding: 24px 20px;
+            }
+
+            .sim-stage-viewport {
+                padding: 22px 20px;
             }
 
             .project-modal-gallery {
@@ -1805,6 +2420,23 @@
 <body>
     <div class="ambient-vignette" aria-hidden="true"></div>
     <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+
+    <aside class="vernier-rail" id="vernierRail" aria-label="Sayfa Ölçeği">
+        <div class="vernier-readout" id="vernierMm">000.0 mm</div>
+        <div class="vernier-body">
+            <div class="vernier-chapters">
+                <button type="button" class="vernier-btn active" data-target="home"><span class="vernier-btn-label">Giriş</span><span class="vernier-dot"></span></button>
+                <button type="button" class="vernier-btn" data-target="projects"><span class="vernier-btn-label">Projeler</span><span class="vernier-dot"></span></button>
+                <button type="button" class="vernier-btn" data-target="simulation-lab"><span class="vernier-btn-label">3B Sahne</span><span class="vernier-dot"></span></button>
+                <button type="button" class="vernier-btn" data-target="about"><span class="vernier-btn-label">Hakkımda</span><span class="vernier-dot"></span></button>
+                <button type="button" class="vernier-btn" data-target="skills"><span class="vernier-btn-label">Araçlar</span><span class="vernier-dot"></span></button>
+                <button type="button" class="vernier-btn" data-target="contact"><span class="vernier-btn-label">İletişim</span><span class="vernier-dot"></span></button>
+            </div>
+            <div class="vernier-scale-track" aria-hidden="true">
+                <div class="vernier-ticks"></div>
+            </div>
+        </div>
+    </aside>
 
     <header id="header">
         <nav>
@@ -1829,62 +2461,86 @@
     </header>
 
     <main>
-    <section id="home">
-        <div class="hero-editorial">
-            <div class="hero-eyebrow">
-                <span class="hud-dot"></span>
-                <span>Pamukkale Üniversitesi &middot; Otomotiv Mühendisliği</span>
-            </div>
-            <h1 class="hero-title">Mekanik Tasarım <span class="hero-accent">&amp; Analiz</span> Çalışmaları</h1>
-            <p class="hero-discipline">CATIA V5 &middot; SolidWorks &middot; ANSYS Mechanical &middot; PAÜTECH Hidromobil</p>
-            <p class="hero-desc">Pamukkale Üniversitesi Otomotiv Mühendisliği 2. sınıf öğrencisiyim (GANO: 3.09) ve PAÜTECH Hidromobil Takımı&rsquo;nda dış kabuk tasarımı ekibinde yer alıyorum. Derslerim ve öğrenci projeleri kapsamında CATIA V5, SolidWorks ve ANSYS Mechanical ile mekanik tasarım ve analiz pratiği yapıyorum.</p>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn btn-primary">Çalışmaları İncele</a>
-                <button type="button" class="btn btn-cv" onclick="openStudioPortal(1)">3B İnceleme</button>
-                <a href="cv.pdf" id="heroCvBtn" target="_blank" rel="noopener noreferrer" download class="btn btn-outline">CV (PDF)</a>
-                <a href="#contact" class="btn btn-outline">İletişim</a>
-            </div>
-        </div>
+    <div class="hero-stage-wrap">
+        <canvas id="windTunnelCanvas" aria-hidden="true"></canvas>
+        <div class="hero-vignette-mask" aria-hidden="true"></div>
 
-        <div class="hero-meta-strip">
-            <div>
-                <div class="meta-cell-lbl">Bölüm &amp; GANO</div>
-                <div class="meta-cell-val">Otomotiv Müh. &middot; 3.09</div>
+        <section id="home">
+            <div class="hero-editorial">
+                <div class="hero-eyebrow">
+                    <span class="hud-dot"></span>
+                    <span>Pamukkale Üniversitesi &middot; Otomotiv Mühendisliği</span>
+                </div>
+                <h1 class="hero-title">Mekanik Tasarım <span class="hero-accent">&amp; Analiz</span> Çalışmaları</h1>
+                <p class="hero-discipline">CATIA V5 &middot; SolidWorks &middot; ANSYS Mechanical &middot; PAÜTECH Hidromobil</p>
+                <p class="hero-desc">Pamukkale Üniversitesi Otomotiv Mühendisliği 2. sınıf öğrencisiyim (GANO: 3.09) ve PAÜTECH Hidromobil Takımı&rsquo;nda dış kabuk tasarımı ekibinde yer alıyorum. Derslerim ve öğrenci projeleri kapsamında CATIA V5, SolidWorks ve ANSYS Mechanical ile mekanik tasarım ve analiz pratiği yapıyorum.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">Çalışmaları İncele</a>
+                    <button type="button" class="btn btn-cv" onclick="openStudioPortal(1)">3B İnceleme</button>
+                    <a href="cv.pdf" id="heroCvBtn" target="_blank" rel="noopener noreferrer" download class="btn btn-outline">CV (PDF)</a>
+                    <a href="#contact" class="btn btn-outline">İletişim</a>
+                </div>
             </div>
-            <div>
-                <div class="meta-cell-lbl">Öğrenci Takımı</div>
-                <div class="meta-cell-val">PAÜTECH Hidromobil</div>
+
+            <div class="hero-bottom-bar">
+                <div class="hero-meta-strip">
+                    <div>
+                        <div class="meta-cell-lbl">Bölüm &amp; GANO</div>
+                        <div class="meta-cell-val">Otomotiv Müh. &middot; 3.09</div>
+                    </div>
+                    <div>
+                        <div class="meta-cell-lbl">Öğrenci Takımı</div>
+                        <div class="meta-cell-val">PAÜTECH Hidromobil</div>
+                    </div>
+                    <div>
+                        <div class="meta-cell-lbl">CAD Araçları</div>
+                        <div class="meta-cell-val">CATIA V5 &amp; SolidWorks</div>
+                    </div>
+                    <div>
+                        <div class="meta-cell-lbl">Analiz</div>
+                        <div class="meta-cell-val">ANSYS Mechanical</div>
+                    </div>
+                </div>
+
+                <div class="hero-flow-controls" aria-label="Akış Simülasyonu Kontrolleri">
+                    <span class="flow-ctrl-label">Akış</span>
+                    <button type="button" class="flow-speed-btn" data-flow-speed="15">15 m/s</button>
+                    <button type="button" class="flow-speed-btn active" data-flow-speed="35">35 m/s</button>
+                    <button type="button" class="flow-speed-btn" data-flow-speed="60">60 m/s</button>
+                    <button type="button" class="flow-toggle-btn" id="windFlowToggle">Akışı Durdur</button>
+                </div>
             </div>
-            <div>
-                <div class="meta-cell-lbl">CAD Araçları</div>
-                <div class="meta-cell-val">CATIA V5 &amp; SolidWorks</div>
-            </div>
-            <div>
-                <div class="meta-cell-lbl">Analiz</div>
-                <div class="meta-cell-val">ANSYS Mechanical</div>
-            </div>
-        </div>
-    </section>
+        </section>
+    </div>
 
     <section id="projects" class="reveal">
         <div class="section-header">
-            <span class="section-kicker">Projeler</span>
+            <span class="section-kicker">Vitrin</span>
             <h2 class="section-title">Projeler &amp; Çalışmalar</h2>
+            <p class="section-sub">Herhangi bir kartın üzerine gelerek ya da seçerek sahneyi genişletebilir, ilgili 3B model ve teknik raporu açabilirsiniz.</p>
         </div>
 
         <div class="projects-toolbar" id="projectsToolbar">
-            <div class="filter-pills" id="projectFilterPills">
-                <button class="filter-btn active" data-filter="all">Tümü</button>
-                <button class="filter-btn" data-filter="completed">Tamamlananlar</button>
-                <button class="filter-btn" data-filter="ongoing">Devam Eden Ar-Ge</button>
+            <div class="projects-toolbar-left">
+                <div class="filter-pills" id="projectFilterPills">
+                    <button class="filter-btn active" data-filter="all">Tümü</button>
+                    <button class="filter-btn" data-filter="completed">Tamamlananlar</button>
+                    <button class="filter-btn" data-filter="ongoing">Devam Eden Ar-Ge</button>
+                </div>
+                <button type="button" class="skill-filter-chip" id="activeSkillFilterChip" style="display:none;" title="Araç filtresini temizle"></button>
+            </div>
+
+            <div class="view-mode-switch" id="projectViewToggle" role="group" aria-label="Görünüm Modu">
+                <button type="button" class="view-mode-btn active" data-view="showcase">Vitrin</button>
+                <button type="button" class="view-mode-btn" data-view="list">Liste</button>
             </div>
         </div>
 
-        <div id="projectsLoading" class="projects-grid">
+        <div id="projectsLoading" class="skeleton-grid-fallback">
             <div class="skeleton-card" style="height:360px;"><div class="skeleton-line" style="height:190px;margin-bottom:20px;"></div><div class="skeleton-line" style="width:60%;height:16px;"></div><div class="skeleton-line" style="width:88%;"></div><div class="skeleton-line" style="width:70%;"></div></div>
             <div class="skeleton-card" style="height:360px;"><div class="skeleton-line" style="height:190px;margin-bottom:20px;"></div><div class="skeleton-line" style="width:60%;height:16px;"></div><div class="skeleton-line" style="width:88%;"></div><div class="skeleton-line" style="width:70%;"></div></div>
         </div>
-        <div class="projects-grid" id="projectsGrid" style="display:none;"></div>
+        <div class="projects-grid showcase-mode" id="projectsGrid" style="display:none;"></div>
     </section>
 
     <section id="simulation-lab" class="reveal">
@@ -1892,69 +2548,39 @@
             <div class="section-header">
                 <span class="section-kicker">Etkileşimli 3B Modeller</span>
                 <h2 class="section-title">3B Model İnceleme Alanı</h2>
-                <p class="section-sub">CATIA V5 ve SolidWorks çalışmalarımı tarayıcı içinde 360&deg; inceleyebileceğiniz temel görselleştirme ve kinematik önizleme alanı.</p>
+                <p class="section-sub">CATIA V5 çalışmalarımı tarayıcı içinde 360&deg; çevirip kesit ve hareket davranışını görebileceğiniz inceleme konsolu.</p>
             </div>
             <a href="studio.html" class="section-link-muted">
                 Tam Ekranda Aç <i class="fas fa-arrow-up-right-from-square"></i>
             </a>
         </div>
 
-        <div class="sim-stations-grid">
-            <div class="sim-station-card">
-                <div>
-                    <div class="sim-st-head">
-                        <span class="sim-st-id">Model 01 &middot; Mekanizma &amp; Gerilme</span>
-                        <span class="sim-st-tri">17.104 Üçgen STL</span>
+        <div class="sim-console">
+            <div class="sim-selector-rail" role="tablist" aria-label="3B Model Seçici">
+                <button type="button" class="sim-tab-btn active" data-sim-id="1" role="tab" aria-selected="true">
+                    <div class="sim-tab-top">
+                        <span class="sim-tab-code">Model 01 &middot; Mekanizma</span>
+                        <span class="sim-tab-tri">17.104 STL</span>
                     </div>
-                    <h3>Rotax 912 ULS &mdash; Boxer-4 Mekanizma İncelemesi</h3>
-                    <p>CATIA V5 ile hazırlanan 13 parçalı (krank, 4 biyel, 4 piston, 4 pim) Boxer-4 montajının 4 zamanlı çalışma çevrimini, krank açısına (0&deg;&ndash;720&deg;) bağlı hareketini ve yaklaşık gerilme dağılımını gösteren 3B önizleme.</p>
-                    <div class="sim-metrics-strip">
-                        <div>
-                            <div class="sim-m-lbl">Bore / Strok / L</div>
-                            <div class="sim-m-val">84 / 61 / 109 mm</div>
-                        </div>
-                        <div>
-                            <div class="sim-m-lbl">Referans Basınç</div>
-                            <div class="sim-m-val">~7 MPa (38.79 kN)</div>
-                        </div>
-                        <div>
-                            <div class="sim-m-lbl">Ağır Çekim Modu</div>
-                            <div class="sim-m-val">1/20x (5800 RPM)</div>
-                        </div>
-                    </div>
-                </div>
-                <button type="button" class="btn-violet-studio" onclick="openStudioPortal(1)">
-                    <i class="fas fa-cogs"></i> Motor Modelini İncele
+                    <div class="sim-tab-title">Rotax 912 ULS &mdash; Boxer-4</div>
+                    <div class="sim-tab-sub">13 parçalı krank-biyel-piston kinematik montajı ve temel gerilme dağılımı.</div>
                 </button>
+
+                <button type="button" class="sim-tab-btn" data-sim-id="2" role="tab" aria-selected="false">
+                    <div class="sim-tab-top">
+                        <span class="sim-tab-code">Model 02 &middot; Yüzey &amp; Akış</span>
+                        <span class="sim-tab-tri">97.378 STL</span>
+                    </div>
+                    <div class="sim-tab-title">Audi R8 &mdash; CATIA GSD Kabuk</div>
+                    <div class="sim-tab-sub">A-sınıfı yüzey pratiği, ön izdüşüm alanı ve analitik sürükleme tahmini.</div>
+                </button>
+
+                <div class="sim-rail-note">
+                    Seçili modeli sağdaki konsoldan inceleyebilir veya gerçek zamanlı 3B WebGL stüdyosunda tam kontrolle açabilirsiniz.
+                </div>
             </div>
 
-            <div class="sim-station-card">
-                <div>
-                    <div class="sim-st-head">
-                        <span class="sim-st-id">Model 02 &middot; Yüzey Modelleme &amp; Akış</span>
-                        <span class="sim-st-tri">97.378 Üçgen STL</span>
-                    </div>
-                    <h3>Audi R8 (CATIA GSD) &mdash; Yüzey Modeli &amp; Akış Görselleştirme</h3>
-                    <p>CATIA V5 Generative Shape Design pratikleri kapsamında modellediğim dış kabuk STL geometrisi (A<sub>f</sub> = 1.76 m&sup2;, S<sub>w</sub> = 17.03 m&sup2;) üzerinden analitik sınır tabaka formülleriyle yaklaşık sürükleme tahmini (C<sub>d</sub> &approx; 0.34).</p>
-                    <div class="sim-metrics-strip">
-                        <div>
-                            <div class="sim-m-lbl">Ön İzdüşüm (A<sub>f</sub>)</div>
-                            <div class="sim-m-val">1.76 m&sup2;</div>
-                        </div>
-                        <div>
-                            <div class="sim-m-lbl">Islak Yüzey (S<sub>w</sub>)</div>
-                            <div class="sim-m-val">17.03 m&sup2;</div>
-                        </div>
-                        <div>
-                            <div class="sim-m-lbl">Sürükleme (C<sub>d</sub>)</div>
-                            <div class="sim-m-val">&approx; 0.34 (Tahmini)</div>
-                        </div>
-                    </div>
-                </div>
-                <button type="button" class="btn-violet-studio" onclick="openStudioPortal(2)">
-                    <i class="fas fa-wind"></i> Yüzey &amp; Akış Modelini İncele
-                </button>
-            </div>
+            <div class="sim-stage-viewport" id="simStagePanel"></div>
         </div>
     </section>
 
@@ -2015,6 +2641,7 @@
         <div class="section-header">
             <span class="section-kicker">Araçlar</span>
             <h2 class="section-title">Yazılım &amp; Teknik Yetkinlikler</h2>
+            <p class="section-sub">Herhangi bir araca tıklayarak ilgili projeleri vitrinde süzebilirsiniz.</p>
         </div>
         <div class="skills-grid" id="skillsGrid">
             <div class="skeleton-card"><div class="skeleton-line" style="width:70%"></div><div class="skeleton-line" style="width:45%"></div></div>
@@ -2205,7 +2832,7 @@
     <script>
         const SUPABASE_URL  = 'https://mtxzmddpkknafiqikwpg.supabase.co';
         const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im10eHptZGRwa2tuYWZpcWlrd3BnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAxNDk3MjcsImV4cCI6MjEwNTcyNTcyN30.vOjB1ZjSHI81ARL-udAKO_-USY9KJj2MxgdnVVznOfA';
-        const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+        const sb = (window.supabase && typeof window.supabase.createClient === 'function') ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON) : null;
 
         let allProjectsData = [];
         let activeFilter = 'all';
@@ -2330,13 +2957,74 @@
             });
         }, { threshold: 0.1 });
         document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        /* --- OFFLINE / FILE:/// STANDALONE FALLBACKS --- */
+        const DEFAULT_SKILLS_FALLBACK = [
+            { name: 'CATIA V5', category: 'Part, Assembly & GSD Yüzey', color: '#A78BFA' },
+            { name: 'SolidWorks', category: 'Katı Modelleme & Kafes Şasi', color: '#C4B5FD' },
+            { name: 'ANSYS Mechanical', category: 'Temel Statik & Gerilme FEA', color: '#8B5CF6' },
+            { name: 'PAÜTECH Hidromobil', category: 'Dış Kabuk & Kalıp Süreci', color: '#E4E4E7' }
+        ];
+
+        const OFFLINE_FALLBACK_PROJECTS = [
+            {
+                id: 'offline-rotax-boxer',
+                title: 'Rotax 912 ULS — Boxer-4 Krank & Piston Montajı',
+                status: 'Tamamlandı',
+                tags: ['CATIA V5', 'Montaj', 'Kinematik'],
+                description: 'Rotax 912 ULS referans alınarak CATIA V5 ortamında hazırlanan 4 silindirli Boxer motor krank-biyel-piston montaj modeli.',
+                images: [],
+                sort_order: 1
+            },
+            {
+                id: 'offline-audi-r8',
+                title: 'Audi R8 — CATIA GSD Dış Kabuk Yüzey Modelleme',
+                status: 'Tamamlandı',
+                tags: ['CATIA GSD', 'Yüzey Tasarımı', 'Aerodinamik'],
+                description: 'CATIA V5 Generative Shape Design (GSD) pratikleri kapsamında sıfırdan çizilen dış kabuk yüzey modeli.',
+                images: [],
+                sort_order: 2
+            },
+            ...SUPPLEMENTAL_ARGE_PROJECTS
+        ];
+
+        let activeSkillFilter = null;
+        let projectViewMode = 'showcase';
+
+        function normalizeMatchStr(str) {
+            return (str || '')
+                .toLocaleLowerCase('tr-TR')
+                .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's')
+                .replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c');
+        }
+
+        function setSkillFilter(skillName) {
+            if (activeSkillFilter === skillName) {
+                activeSkillFilter = null;
+            } else {
+                activeSkillFilter = skillName;
+            }
+            document.querySelectorAll('.skill-card').forEach(card => {
+                card.classList.toggle('active-filter', activeSkillFilter && card.dataset.skillName === activeSkillFilter);
+            });
+            const chip = document.getElementById('activeSkillFilterChip');
+            if (chip) {
+                if (activeSkillFilter) {
+                    chip.style.display = 'inline-flex';
+                    chip.innerHTML = `<i class="fas fa-filter"></i> ${activeSkillFilter} <i class="fas fa-times"></i>`;
+                } else {
+                    chip.style.display = 'none';
+                }
+            }
+            filterAndRenderProjects();
+        }
 
         /* --- SKILLS LOADING --- */
         const SKILL_ICON_FALLBACK = {
             'catia': 'fa-drafting-compass',
             'ansys': 'fa-project-diagram',
             'solidworks': 'fa-cube',
-            'matlab': 'fa-square-root-alt'
+            'matlab': 'fa-square-root-alt',
+            'hidromobil': 'fa-wind'
         };
 
         function getFallbackSkillIcon(name) {
@@ -2347,33 +3035,55 @@
             return 'fa-cogs';
         }
 
-        async function loadSkills() {
+        function renderSkillsList(list) {
             const grid = document.getElementById('skillsGrid');
+            if (!list || list.length === 0) {
+                grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);font-size:0.88rem;">Henüz yetkinlik eklenmemiş.</p>';
+                return;
+            }
+            grid.innerHTML = list.map(skill => {
+                const fallbackIcon = getFallbackSkillIcon(skill.name);
+                const iconHtml = skill.icon_url
+                    ? `<img src="${skill.icon_url}" alt="${skill.name}" loading="lazy" decoding="async" onerror="this.outerHTML='<i class=\\'fas ${fallbackIcon}\\'></i>'">`
+                    : `<i class="fas ${fallbackIcon}"></i>`;
+                return `
+                    <div class="skill-card" role="button" tabindex="0" data-skill-name="${skill.name}" style="--skill-color: ${skill.color || '#A78BFA'}">
+                        <div class="skill-icon">${iconHtml}</div>
+                        <div class="skill-card-text">
+                            <h3>${skill.name}</h3>
+                            <p>${skill.category || ''}</p>
+                        </div>
+                        <i class="fas fa-arrow-up-right-from-square skill-link-arrow" aria-hidden="true"></i>
+                    </div>`;
+            }).join('');
+
+            grid.querySelectorAll('.skill-card').forEach(card => {
+                const trigger = () => {
+                    const name = card.dataset.skillName;
+                    setSkillFilter(name);
+                    const targetSec = document.getElementById('projects');
+                    if (targetSec && activeSkillFilter) {
+                        targetSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                };
+                card.addEventListener('click', trigger);
+                card.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        trigger();
+                    }
+                });
+            });
+        }
+
+        async function loadSkills() {
             try {
+                if (!sb) throw new Error('Offline');
                 const { data, error } = await sb.from('skills').select('*').order('sort_order', { ascending: true });
                 if (error) throw error;
-                if (data && data.length > 0) {
-                    let html = '';
-                    data.forEach(skill => {
-                        const fallbackIcon = getFallbackSkillIcon(skill.name);
-                        const iconHtml = skill.icon_url
-                            ? `<img src="${skill.icon_url}" alt="${skill.name}" loading="lazy" decoding="async" onerror="this.outerHTML='<i class=\\'fas ${fallbackIcon}\\'></i>'">`
-                            : `<i class="fas ${fallbackIcon}"></i>`;
-                        html += `
-                            <div class="skill-card" style="--skill-color: ${skill.color || '#8B5CF6'}">
-                                <div class="skill-icon">${iconHtml}</div>
-                                <div class="skill-card-text">
-                                    <h3>${skill.name}</h3>
-                                    <p>${skill.category || ''}</p>
-                                </div>
-                            </div>`;
-                    });
-                    grid.innerHTML = html;
-                } else {
-                    grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);font-size:0.88rem;">Henüz yetkinlik eklenmemiş.</p>';
-                }
+                renderSkillsList((data && data.length > 0) ? data : DEFAULT_SKILLS_FALLBACK);
             } catch (err) {
-                grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#EF4444;font-size:0.88rem;">Yetkinlikler yüklenemedi.</p>';
+                renderSkillsList(DEFAULT_SKILLS_FALLBACK);
             }
         }
 
@@ -2388,25 +3098,26 @@
 
         function getBlueprintMeta(project) {
             const t = (project.title || '').toLowerCase();
-            if (t.includes('hidromobil') || t.includes('aerodinamik') || t.includes('kabuk')) {
-                return { icon: 'fa-wind', label: 'CATIA GSD • AERODİNAMİK KABUK AR-GE' };
+            if (t.includes('hidromobil') || t.includes('aerodinamik') || t.includes('kabuk') || t.includes('audi')) {
+                return { icon: 'fa-wind', label: 'CATIA GSD • YÜZEY & AERODİNAMİK' };
             }
-            if (t.includes('piston') || t.includes('ansys') || t.includes('fea') || t.includes('boxer')) {
-                return { icon: 'fa-project-diagram', label: 'ANSYS MECHANICAL • YAPISAL DOĞRULAMA (FEA)' };
+            if (t.includes('piston') || t.includes('ansys') || t.includes('fea') || t.includes('boxer') || t.includes('rotax')) {
+                return { icon: 'fa-project-diagram', label: 'CAD & YAPISAL ANALİZ (FEA)' };
             }
             return { icon: 'fa-cube', label: 'CAD / CAE • MÜHENDİSLİK TASARIMI' };
         }
 
-        function renderProjectCard(project, idx) {
+        function renderProjectCard(project, idx, expandedByDefault = false) {
             const images = getProjectPhotos(project);
             const modelUrl = getProjectModelUrl(project);
             const reportUrl = getProjectReportUrl(project);
             const isBoxer = isBoxerMotorProject(project);
             const isAudi = (project.title || '').toLowerCase().includes('audi');
-            const tags   = project.tags   || [];
+            const tags   = project.tags || [];
             const status = STATUS_MAP[project.status] || STATUS_MAP['Devam Eden Ar-Ge'];
             const displayTitle = cleanProjectTitle(project.title);
             const cardSummary = formatCardDescription(project);
+            const primaryTag = tags[0] || status.label;
 
             let sliderHTML = '';
             if (images.length > 0) {
@@ -2415,9 +3126,9 @@
                 ).join('');
                 let navHTML = '';
                 let dotsHTML = '';
-                let counterHTML = `<div class="slider-counter"><span data-counter-current>1</span> / ${images.length}</div>`;
+                const counterHTML = `<div class="slider-counter"><span data-counter-current>1</span> / ${images.length}</div>`;
                 if (images.length > 1) {
-                    navHTML = `<div class="slider-nav"><button class="slider-btn prev-btn" aria-label="Önceki Görsel"><i class="fas fa-arrow-left"></i></button><button class="slider-btn next-btn" aria-label="Sonraki Görsel"><i class="fas fa-arrow-right"></i></button></div>`;
+                    navHTML = `<div class="slider-nav"><button type="button" class="slider-btn prev-btn" aria-label="Önceki Görsel"><i class="fas fa-arrow-left"></i></button><button type="button" class="slider-btn next-btn" aria-label="Sonraki Görsel"><i class="fas fa-arrow-right"></i></button></div>`;
                     dotsHTML = `<div class="slider-dots">` + images.map((_, sIdx) => `<div class="slider-dot ${sIdx === 0 ? 'active' : ''}" data-dot-index="${sIdx}"></div>`).join('') + `</div>`;
                 }
                 sliderHTML = `
@@ -2427,6 +3138,10 @@
                         ${imagesHTML}
                         ${navHTML}
                         ${dotsHTML}
+                        <div class="collapsed-plate">
+                            <span class="collapsed-tag">${primaryTag}</span>
+                            <h3 class="collapsed-title">${displayTitle}</h3>
+                        </div>
                     </div>`;
             } else {
                 const bp = getBlueprintMeta(project);
@@ -2437,27 +3152,28 @@
                             <div class="tech-blueprint-icon"><i class="fas ${bp.icon}"></i></div>
                             <div class="tech-blueprint-label">${bp.label}</div>
                         </div>
+                        <div class="collapsed-plate">
+                            <span class="collapsed-tag">${primaryTag}</span>
+                            <h3 class="collapsed-title">${displayTitle}</h3>
+                        </div>
                     </div>`;
             }
 
             const tagsHTML = tags.map(tag => `<span class="tag">${tag}</span>`).join('');
             const statusHTML = `<span class="status-badge ${status.cls}"><i class="fas ${status.icon}"></i> ${status.label}</span>`;
-
-            // Show 3D CAD Viewer button if project has an uploaded 3D model OR is the Boxer Motor showcase
             const show3DBtn = Boolean(modelUrl || isBoxer);
-            // Show Technical Report button if project has an uploaded PDF report OR is the Boxer Motor showcase
             const showReportBtn = Boolean(reportUrl || isBoxer);
 
             let actionBtnsHTML = '';
             if (isBoxer) {
                 actionBtnsHTML += `
                     <button type="button" class="project-detail-btn btn-3d" onclick="openStudioPortal(1)">
-                        <i class="fas fa-cogs"></i> 3B Motor &amp; Mukavemet Simülatörü
+                        <i class="fas fa-cogs"></i> 3B Motor &amp; Mukavemet
                     </button>`;
             } else if (isAudi) {
                 actionBtnsHTML += `
                     <button type="button" class="project-detail-btn btn-3d" onclick="openStudioPortal(2)">
-                        <i class="fas fa-wind"></i> 3B Rüzgar Tüneli &amp; Cd Çözücü
+                        <i class="fas fa-wind"></i> 3B Rüzgar Tüneli
                     </button>`;
             } else if (show3DBtn) {
                 actionBtnsHTML += `
@@ -2477,12 +3193,14 @@
                 </button>`;
 
             return `
-                <div class="project-card">
+                <div class="project-card${expandedByDefault ? ' is-expanded' : ''}" tabindex="0" data-project-idx="${idx}">
                     ${sliderHTML}
                     <div class="project-content">
-                        ${tagsHTML ? `<div class="project-tags">${tagsHTML}</div>` : ''}
-                        <h3 class="project-title">${displayTitle}</h3>
-                        <p class="project-desc">${cardSummary}</p>
+                        <div>
+                            ${tagsHTML ? `<div class="project-tags">${tagsHTML}</div>` : ''}
+                            <h3 class="project-title">${displayTitle}</h3>
+                            <p class="project-desc">${cardSummary}</p>
+                        </div>
                         <div class="project-footer">
                             ${statusHTML}
                             <div class="project-actions-group">
@@ -2491,6 +3209,40 @@
                         </div>
                     </div>
                 </div>`;
+        }
+
+        function initShowcaseInteractions() {
+            if (projectViewMode !== 'showcase') return;
+            const rows = document.querySelectorAll('.showcase-row');
+            const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+            rows.forEach(row => {
+                const cards = Array.from(row.querySelectorAll('.project-card'));
+                const activateCard = (target) => {
+                    cards.forEach(c => c.classList.toggle('is-expanded', c === target));
+                };
+
+                cards.forEach(card => {
+                    if (canHover) {
+                        card.addEventListener('pointerenter', () => activateCard(card));
+                    }
+                    card.addEventListener('click', (e) => {
+                        if (!card.classList.contains('is-expanded')) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            activateCard(card);
+                        }
+                    }, true);
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            if (!card.classList.contains('is-expanded')) {
+                                e.preventDefault();
+                                activateCard(card);
+                            }
+                        }
+                    });
+                });
+            });
         }
 
         function initFilterButtons() {
@@ -2503,33 +3255,77 @@
                     filterAndRenderProjects();
                 });
             });
+
+            const chip = document.getElementById('activeSkillFilterChip');
+            if (chip) {
+                chip.addEventListener('click', () => setSkillFilter(activeSkillFilter));
+            }
+
+            const viewToggle = document.getElementById('projectViewToggle');
+            if (viewToggle) {
+                viewToggle.querySelectorAll('.view-mode-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        viewToggle.querySelectorAll('.view-mode-btn').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        projectViewMode = btn.dataset.view || 'showcase';
+                        filterAndRenderProjects();
+                    });
+                });
+            }
+        }
+
+        function matchesSkillFilter(project, skillName) {
+            if (!skillName) return true;
+            const hay = normalizeMatchStr([
+                project.title || '',
+                project.description || '',
+                (project.tags || []).join(' ')
+            ].join(' '));
+            const tokens = normalizeMatchStr(skillName).split(/[\s&,/+-]+/).filter(w => w.length >= 3);
+            return tokens.some(tok => hay.includes(tok));
         }
 
         function filterAndRenderProjects() {
             const grid = document.getElementById('projectsGrid');
+            grid.className = `projects-grid ${projectViewMode === 'list' ? 'list-mode' : 'showcase-mode'}`;
 
             const filtered = allProjectsData.map((p, originalIdx) => ({ project: p, originalIdx })).filter(({ project }) => {
-                if (activeFilter === 'all') return true;
                 const stInfo = STATUS_MAP[project.status] || STATUS_MAP['Devam Eden Ar-Ge'];
-                return stInfo.group === activeFilter;
+                const passStatus = activeFilter === 'all' || stInfo.group === activeFilter;
+                return passStatus && matchesSkillFilter(project, activeSkillFilter);
             });
 
             if (filtered.length === 0) {
-                grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:36px 0;font-size:0.88rem;">Bu kategoride proje bulunamadı.</p>`;
-            } else {
-                grid.innerHTML = filtered.map(({ project, originalIdx }) => renderProjectCard(project, originalIdx)).join('');
-                initSliders();
+                grid.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:36px 0;font-size:0.88rem;">Bu filtreye uygun proje bulunamadı.</p>`;
+                return;
             }
+
+            if (projectViewMode === 'list') {
+                grid.innerHTML = filtered.map(({ project, originalIdx }) => renderProjectCard(project, originalIdx, true)).join('');
+            } else {
+                const rowsHTML = [];
+                const chunkSize = 4;
+                for (let i = 0; i < filtered.length; i += chunkSize) {
+                    const chunk = filtered.slice(i, i + chunkSize);
+                    const cards = chunk.map(({ project, originalIdx }, idxInRow) =>
+                        renderProjectCard(project, originalIdx, idxInRow === 0)
+                    ).join('');
+                    rowsHTML.push(`<div class="showcase-row">${cards}</div>`);
+                }
+                grid.innerHTML = rowsHTML.join('');
+                initShowcaseInteractions();
+            }
+            initSliders();
         }
 
         async function loadProjects() {
             const grid = document.getElementById('projectsGrid');
             const loading = document.getElementById('projectsLoading');
             try {
+                if (!sb) throw new Error('Offline');
                 const { data, error } = await sb.from('projects').select('*').order('sort_order', { ascending: true });
                 if (error) throw error;
                 const dbProjects = data || [];
-
                 const merged = [...dbProjects];
                 SUPPLEMENTAL_ARGE_PROJECTS.forEach(supp => {
                     const exists = merged.some(p => {
@@ -2540,20 +3336,14 @@
                     });
                     if (!exists) merged.push(supp);
                 });
-
-                allProjectsData = merged;
-                initFilterButtons();
-                filterAndRenderProjects();
-
-                grid.style.display = 'grid';
-                loading.style.display = 'none';
+                allProjectsData = merged.length > 0 ? merged : [...OFFLINE_FALLBACK_PROJECTS];
             } catch (err) {
-                allProjectsData = [...SUPPLEMENTAL_ARGE_PROJECTS];
-                initFilterButtons();
-                filterAndRenderProjects();
-                grid.style.display = 'grid';
-                loading.style.display = 'none';
+                allProjectsData = [...OFFLINE_FALLBACK_PROJECTS];
             }
+            initFilterButtons();
+            filterAndRenderProjects();
+            grid.style.display = 'flex';
+            loading.style.display = 'none';
         }
 
         function initSliders() {
@@ -2564,6 +3354,10 @@
 
                 slider.addEventListener('click', (e) => {
                     if (e.target.closest('.slider-btn') || e.target.closest('.slider-dot')) return;
+                    const parentCard = slider.closest('.project-card');
+                    if (projectViewMode === 'showcase' && window.innerWidth > 960 && parentCard && !parentCard.classList.contains('is-expanded')) {
+                        return;
+                    }
                     openProjectDetail(projIdx, current);
                 });
 
@@ -2601,6 +3395,7 @@
                 });
             });
         }
+
 
         /* --- 1. PROJECT DETAIL LIGHTBOX MODAL --- */
         window.openProjectDetail = function(idx, startSlide = 0) {
@@ -3177,11 +3972,304 @@
             }
         });
 
-        function runTypewriter() {}
+        /* --- INTERACTIVE WIND-TUNNEL POTENTIAL FLOW ENGINE --- */
+        function initWindTunnelCanvas() {
+            const canvas = document.getElementById('windTunnelCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const toggleBtn = document.getElementById('windFlowToggle');
+            const speedBtns = document.querySelectorAll('[data-flow-speed]');
+            let isRunning = !reducedMotion;
+            let flowSpeed = 35;
+            let animId = null;
+            let inView = true;
+            let w = 0, h = 0, dpr = 1;
+            let phase = 0;
+
+            const pointer = { x: 0.72, y: 0.45, tx: 0.72, ty: 0.45, active: false };
+
+            function resize() {
+                const rect = canvas.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = rect.width;
+                h = rect.height;
+                canvas.width = Math.round(w * dpr);
+                canvas.height = Math.round(h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            const ro = new ResizeObserver(() => resize());
+            ro.observe(canvas);
+            resize();
+
+            const heroWrap = canvas.closest('.hero-stage-wrap');
+            if (heroWrap) {
+                heroWrap.addEventListener('pointermove', (e) => {
+                    const rect = canvas.getBoundingClientRect();
+                    pointer.tx = Math.max(0.05, Math.min(0.95, (e.clientX - rect.left) / rect.width));
+                    pointer.ty = Math.max(0.08, Math.min(0.92, (e.clientY - rect.top) / rect.height));
+                    pointer.active = true;
+                });
+                heroWrap.addEventListener('pointerleave', () => {
+                    pointer.active = false;
+                    pointer.tx = 0.72;
+                    pointer.ty = 0.46;
+                });
+
+                const io = new IntersectionObserver((entries) => {
+                    inView = entries[0].isIntersecting;
+                    if (inView && isRunning && !animId) loop();
+                }, { threshold: 0.05 });
+                io.observe(heroWrap);
+            }
+
+            if (toggleBtn) {
+                toggleBtn.textContent = isRunning ? 'Akışı Durdur' : 'Akışı Başlat';
+                toggleBtn.addEventListener('click', () => {
+                    isRunning = !isRunning;
+                    toggleBtn.textContent = isRunning ? 'Akışı Durdur' : 'Akışı Başlat';
+                    if (isRunning && !animId) {
+                        loop();
+                    } else if (!isRunning && animId) {
+                        cancelAnimationFrame(animId);
+                        animId = null;
+                        drawFrame();
+                    }
+                });
+            }
+
+            speedBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    speedBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    flowSpeed = parseFloat(btn.dataset.flowSpeed || '35');
+                });
+            });
+
+            function drawAirfoilOutline(cx, cy, chord) {
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(-0.08);
+                ctx.beginPath();
+                ctx.moveTo(-chord * 0.48, 0);
+                ctx.bezierCurveTo(-chord * 0.35, -chord * 0.14, chord * 0.08, -chord * 0.1, chord * 0.5, 0.02 * chord);
+                ctx.bezierCurveTo(chord * 0.12, chord * 0.04, -chord * 0.32, chord * 0.08, -chord * 0.48, 0);
+                ctx.closePath();
+                ctx.strokeStyle = 'rgba(228, 228, 231, 0.22)';
+                ctx.lineWidth = 1.2;
+                ctx.fillStyle = 'rgba(124, 58, 237, 0.07)';
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            function drawFrame() {
+                if (!w || !h) return;
+                ctx.clearRect(0, 0, w, h);
+
+                pointer.x += (pointer.tx - pointer.x) * 0.07;
+                pointer.y += (pointer.ty - pointer.y) * 0.07;
+
+                const foilX = w * 0.72;
+                const foilY = h * 0.46;
+                const px = w * pointer.x;
+                const py = h * pointer.y;
+                const lineCount = 24;
+                const stepX = 18;
+
+                for (let i = 0; i < lineCount; i++) {
+                    const baseY = ((i + 0.5) / lineCount) * h;
+                    const distToFoilY = Math.abs(baseY - foilY);
+                    const distToCursorY = pointer.active ? Math.abs(baseY - py) : 999;
+                    const energy = Math.max(
+                        Math.max(0, 1 - distToFoilY / (h * 0.34)),
+                        pointer.active ? Math.max(0, 1 - distToCursorY / (h * 0.24)) * 0.9 : 0
+                    );
+
+                    ctx.beginPath();
+                    for (let x = -20; x <= w + 20; x += stepX) {
+                        const dxF = x - foilX;
+                        const dyF = baseY - foilY;
+                        const r2F = dxF * dxF + dyF * dyF + 3800;
+                        const deflF = (dyF / r2F) * 2600;
+
+                        let deflP = 0;
+                        if (pointer.active) {
+                            const dxP = x - px;
+                            const dyP = baseY - py;
+                            const r2P = dxP * dxP + dyP * dyP + 2600;
+                            deflP = (dyP / r2P) * 1900;
+                        }
+
+                        const wave = Math.sin(x * 0.011 - phase + i * 0.35) * (2.2 + energy * 3.8);
+                        const y = baseY + deflF + deflP + wave;
+                        if (x === -20) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+
+                    const alpha = 0.09 + energy * 0.34;
+                    ctx.strokeStyle = energy > 0.38
+                        ? `rgba(167, 139, 250, ${alpha.toFixed(3)})`
+                        : `rgba(228, 228, 231, ${alpha.toFixed(3)})`;
+                    ctx.lineWidth = energy > 0.45 ? 1.35 : 0.9;
+                    ctx.stroke();
+
+                    // Traveling tracer segment on selected streamlines
+                    if (i % 3 === 0) {
+                        const tracerX = ((phase * 95 + i * 130) % (w + 180)) - 90;
+                        const dxF = tracerX - foilX;
+                        const dyF = baseY - foilY;
+                        const ty = baseY + (dyF / (dxF * dxF + dyF * dyF + 3800)) * 2600;
+                        ctx.beginPath();
+                        ctx.arc(tracerX, ty, energy > 0.35 ? 1.7 : 1.15, 0, Math.PI * 2);
+                        ctx.fillStyle = energy > 0.35 ? 'rgba(196, 181, 253, 0.85)' : 'rgba(228, 228, 231, 0.42)';
+                        ctx.fill();
+                    }
+                }
+
+                if (w > 860) {
+                    drawAirfoilOutline(foilX, foilY, Math.min(260, w * 0.22));
+                }
+            }
+
+            function loop() {
+                if (!isRunning || !inView) {
+                    animId = null;
+                    return;
+                }
+                phase += (flowSpeed / 35) * 0.032;
+                drawFrame();
+                animId = requestAnimationFrame(loop);
+            }
+
+            drawFrame();
+            if (isRunning) loop();
+        }
+
+        /* --- SPLIT-STAGE 3B CONSOLE --- */
+        const SIM_MODELS = {
+            1: {
+                id: 1,
+                badge: 'Kesit Kinematik & Gerilme İncelemesi • 17.104 STL',
+                title: 'Rotax 912 ULS — Boxer-4 Krank & Biyel Montajı',
+                desc: 'CATIA V5 ortamında hazırlanan 13 parçalı (krank mili, 4 biyel, 4 piston, 4 pim) Boxer-4 montajının 4 zamanlı çalışma çevrimini, krank açısına (0°–720°) bağlı hareketini ve yaklaşık gerilme dağılımını gösteren 3B önizleme.',
+                metrics: [
+                    { lbl: 'Bore / Strok / L', val: '84 / 61 / 109 mm' },
+                    { lbl: 'Referans Basınç', val: '~7 MPa (38.79 kN)' },
+                    { lbl: 'Ağır Çekim Modu', val: '1/20x (5800 RPM)' }
+                ],
+                btnLabel: '3B Motor Modelini Aç',
+                svg: `
+                    <svg viewBox="0 0 560 170" width="100%" height="100%" aria-hidden="true">
+                        <line x1="20" y1="85" x2="540" y2="85" stroke="rgba(228,228,231,0.12)" stroke-dasharray="5 5"/>
+                        <circle cx="280" cy="85" r="30" fill="none" stroke="rgba(167,139,250,0.45)" stroke-width="1.5"/>
+                        <circle cx="280" cy="85" r="8" fill="#A78BFA"/>
+                        <g class="svg-piston-left">
+                            <rect x="92" y="55" width="46" height="60" rx="6" fill="rgba(124,58,237,0.16)" stroke="#A78BFA" stroke-width="1.5"/>
+                            <line x1="138" y1="85" x2="255" y2="85" stroke="#E4E4E7" stroke-width="2"/>
+                            <text x="115" y="132" text-anchor="middle" fill="#A1A1AA" font-size="10" font-family="JetBrains Mono">SILINDIR 1-3</text>
+                        </g>
+                        <g class="svg-piston-right">
+                            <rect x="422" y="55" width="46" height="60" rx="6" fill="rgba(124,58,237,0.16)" stroke="#A78BFA" stroke-width="1.5"/>
+                            <line x1="305" y1="85" x2="422" y2="85" stroke="#E4E4E7" stroke-width="2"/>
+                            <text x="445" y="132" text-anchor="middle" fill="#A1A1AA" font-size="10" font-family="JetBrains Mono">SILINDIR 2-4</text>
+                        </g>
+                        <text x="280" y="142" text-anchor="middle" fill="#DDD6FE" font-size="10" font-family="JetBrains Mono">0° – 720° 4 ZAMANLI KARSIT PISTON</text>
+                    </svg>`
+            },
+            2: {
+                id: 2,
+                badge: 'CATIA GSD Yüzey & Analitik Akış • 97.378 STL',
+                title: 'Audi R8 — Dış Kabuk Yüzey Modeli & Akış Görselleştirme',
+                desc: 'CATIA V5 Generative Shape Design (GSD) pratikleri kapsamında sıfırdan çizilen dış kabuk STL geometrisi (Af = 1.76 m², Sw = 17.03 m²) üzerinden analitik sınır tabaka formülleriyle yaklaşık sürükleme tahmini (Cd ≈ 0.34).',
+                metrics: [
+                    { lbl: 'Ön İzdüşüm (Af)', val: '1.76 m²' },
+                    { lbl: 'Islak Yüzey (Sw)', val: '17.03 m²' },
+                    { lbl: 'Sürükleme (Cd)', val: '≈ 0.34 (Tahmini)' }
+                ],
+                btnLabel: '3B Yüzey & Akış Modelini Aç',
+                svg: `
+                    <svg viewBox="0 0 560 170" width="100%" height="100%" aria-hidden="true">
+                        <path class="svg-flow-dash" d="M 35 64 C 150 64, 210 34, 315 36 C 415 38, 465 56, 525 60" fill="none" stroke="#A78BFA" stroke-width="1.6" stroke-dasharray="10 6"/>
+                        <path class="svg-flow-dash" d="M 35 84 C 140 84, 195 52, 305 52 C 410 52, 468 72, 525 76" fill="none" stroke="rgba(228,228,231,0.4)" stroke-width="1.2" stroke-dasharray="8 6"/>
+                        <path d="M 120 120 L 136 102 C 165 92, 200 88, 224 84 C 258 64, 312 62, 368 74 C 402 82, 428 92, 444 98 L 444 120 Z" fill="rgba(124,58,237,0.16)" stroke="#E4E4E7" stroke-width="1.6"/>
+                        <circle cx="192" cy="122" r="15" fill="#08080C" stroke="#A78BFA" stroke-width="2"/>
+                        <circle cx="384" cy="122" r="15" fill="#08080C" stroke="#A78BFA" stroke-width="2"/>
+                        <line x1="60" y1="138" x2="500" y2="138" stroke="rgba(228,228,231,0.16)"/>
+                        <text x="280" y="156" text-anchor="middle" fill="#DDD6FE" font-size="10" font-family="JetBrains Mono">LAMINAR AKIS CIZGILERI · Cd ≈ 0.34</text>
+                    </svg>`
+            }
+        };
+
+        function renderSimStage(modelId) {
+            const panel = document.getElementById('simStagePanel');
+            const m = SIM_MODELS[modelId] || SIM_MODELS[1];
+            if (!panel) return;
+            panel.innerHTML = `
+                <div>
+                    <div class="sim-schematic-box">
+                        <span class="sim-schematic-badge">${m.badge}</span>
+                        ${m.svg}
+                    </div>
+                    <h3 class="sim-stage-title" style="margin-top:20px;">${m.title}</h3>
+                    <p class="sim-stage-desc">${m.desc}</p>
+                </div>
+                <div>
+                    <div class="sim-metrics-strip">
+                        ${m.metrics.map(item => `
+                            <div>
+                                <div class="sim-m-lbl">${item.lbl}</div>
+                                <div class="sim-m-val">${item.val}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="sim-stage-actions">
+                        <button type="button" class="btn-violet-studio" onclick="openStudioPortal(${m.id})">
+                            <i class="fas fa-cube"></i> ${m.btnLabel}
+                        </button>
+                        <a href="studio.html?model=${m.id}" class="section-link-muted">
+                            Tam Stüdyoda Aç <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>`;
+        }
+
+        function initSimulationConsole() {
+            const tabs = document.querySelectorAll('.sim-tab-btn');
+            if (!tabs.length) return;
+            renderSimStage(1);
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => {
+                        t.classList.remove('active');
+                        t.setAttribute('aria-selected', 'false');
+                    });
+                    tab.classList.add('active');
+                    tab.setAttribute('aria-selected', 'true');
+                    renderSimStage(parseInt(tab.dataset.simId || '1'));
+                });
+            });
+        }
+
+        /* --- VERNIER CALIPER EDGE RAIL --- */
+        function initVernierRail() {
+            const btns = document.querySelectorAll('.vernier-btn');
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = document.getElementById(btn.dataset.target);
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+        }
 
         /* --- DYNAMIC SITE CONTENT OVERRIDE --- */
         async function loadSiteContent() {
             try {
+                if (!sb) return;
                 const { data } = await sb.from('site_content').select('*');
                 if (!data) return;
                 const map = {};
@@ -3292,19 +4380,24 @@
                     const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
                     const progress = docHeight > 0 ? (scrollTop / docHeight) : 0;
                     progressBar.style.transform = `scaleX(${progress})`;
+                    const vernierMm = document.getElementById('vernierMm');
+                    if (vernierMm) vernierMm.textContent = (progress * 150).toFixed(1).padStart(5, '0') + ' mm';
 
                     headerEl.classList.toggle('scrolled', scrollTop > 50);
                     backToTopBtn.classList.toggle('show', scrollTop > 450);
 
                     let current = '';
                     sections.forEach(section => {
-                        if (scrollTop >= (section.offsetTop - 250)) current = section.getAttribute('id');
+                        if (scrollTop >= (section.offsetTop - 260)) current = section.getAttribute('id');
                     });
                     navItems.forEach(item => {
                         const href = item.getAttribute('href');
                         if (href && href.startsWith('#')) {
                             item.classList.toggle('active', href.slice(1) === current);
                         }
+                    });
+                    document.querySelectorAll('.vernier-btn').forEach(btn => {
+                        btn.classList.toggle('active', btn.dataset.target === (current || 'home'));
                     });
                     scrollTicking = false;
                 });
@@ -3345,7 +4438,7 @@
 
         async function trackAnonymousVisit(pageKey) {
             try {
-                if (window.location.protocol === 'file:' || window.location.hostname === 'localhost') return;
+                if (!sb || window.location.protocol === 'file:' || window.location.hostname === 'localhost') return;
                 // Deduplicate per device permanently (localStorage) so same browser never spams the database
                 const storageFlag = `ak_visited_uniq_${pageKey}`;
                 if (localStorage.getItem(storageFlag)) return;
@@ -3368,6 +4461,9 @@
         }
 
         document.addEventListener("DOMContentLoaded", () => {
+            initWindTunnelCanvas();
+            initVernierRail();
+            initSimulationConsole();
             loadSkills();
             loadProjects();
             loadSiteContent();
