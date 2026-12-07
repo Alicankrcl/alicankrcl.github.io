@@ -227,7 +227,7 @@
 <div class="login-wrapper" id="loginScreen">
     <div class="login-card">
         <div class="lock-icon">
-            <img src="logo.png" alt="Karcılı Logo" data-admin-logo onerror="this.outerHTML='<i class=\'fas fa-shield-halved\'></i>'">
+            <i class="fas fa-shield-halved" style="color:var(--primary);font-size:1.35rem;"></i>
         </div>
         <div class="logo-area">
             <h1><span class="gradient-text">Admin Panel</span></h1>
@@ -254,7 +254,7 @@
     <div class="admin-header">
         <div class="brand">
             <div class="brand-icon">
-                <img src="logo.png" alt="Karcılı Logo" data-admin-logo onerror="this.outerHTML='AK'">
+                <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.85rem;color:#F1F5F9;">AK</span>
             </div>
             <h2><span class="gradient-text">Portfolyo Admin</span></h2>
             <span class="badge">v4.5 3B CAD &amp; RAPOR</span>
@@ -831,27 +831,27 @@ function isReportUrl(url) {
     return u.endsWith('.pdf') || u.includes('/reports/');
 }
 
-/* --- CORPORATE V4 DEFAULTS --- */
+/* --- MODEST PROFILE V5 DEFAULTS --- */
 const CORPORATE_DEFAULTS = {
-    hero_title: 'Mekanik Tasarım & Yapısal Analiz Portfolyosu',
-    hero_desc: 'Pamukkale Üniversitesi Otomotiv Mühendisliği 2. sınıf (GANO: 3.09) öğrencisi ve PAÜTECH Hidromobil Takımı kabuk tasarımı üyesiyim. CATIA V5 ve SolidWorks ile mekanik sistem ve A-sınıfı yüzey tasarımları geliştiriyor, ANSYS Mechanical ile yapısal doğrulama analizleri yürütüyorum.',
+    hero_title: 'Mekanik Tasarım & Analiz Çalışmaları',
+    hero_desc: 'Pamukkale Üniversitesi Otomotiv Mühendisliği 2. sınıf öğrencisiyim (GANO: 3.09) ve PAÜTECH Hidromobil Takımı\'nda dış kabuk tasarımı ekibinde yer alıyorum. Derslerim ve öğrenci projeleri kapsamında CATIA V5, SolidWorks ve ANSYS Mechanical ile mekanik tasarım ve analiz pratiği yapıyorum.',
     logo_url: 'logo.png',
     cv_url: 'cv.pdf',
-    about_p1: 'Pamukkale Üniversitesi Otomotiv Mühendisliği 2. sınıf (GANO: 3.09) öğrencisi olarak; mekanik sistem tasarımı, A-sınıfı (Class-A) yüzey modelleme ve sonlu elemanlar analizi (FEA) alanlarında mühendislik çözümleri geliştiriyorum. PAÜTECH Hidromobil Takımı bünyesinde aerodinamik dış kabuk tasarımı sorumluluğu üstlenerek, düşük sürükleme katsayısı (Cd) ve kalıplanabilirlik kriterlerine uygun Ar-Ge çalışmaları yürütüyorum.',
-    about_p2: 'Tasarım süreçlerinde CATIA V5 (Generative Shape Design, Part & Assembly Design) ve SolidWorks (3D Sketch, Weldments) modüllerini etkin şekilde kullanıyor; geliştirdiğim mekanik bileşenlerin statik, gerilme ve yorulma doğrulamalarını ANSYS Mechanical ortamında gerçekleştiriyorum. Savunma sanayii ve otomotiv Ar-Ge projelerinde tasarım ile doğrulama süreçlerini bütünleşik yürüten bir mühendis olarak değer üretmeyi hedefliyorum.',
+    about_p1: 'Pamukkale Üniversitesi Otomotiv Mühendisliği 2. sınıf öğrencisiyim (GANO: 3.09). Eğitimimle birlikte mekanik parça modelleme, yüzey tasarımı ve sonlu elemanlar analizi (FEA) konularında pratik projeler yaparak kendimi geliştirmeye çalışıyorum. PAÜTECH Hidromobil Takımı\'nda araç dış kabuğu üzerine çalışarak ekip içi tasarım ve üretilebilirlik süreçlerini deneyimliyorum.',
+    about_p2: 'Çalışmalarımda CATIA V5 (Part, Assembly, Generative Shape Design) ve SolidWorks kullanıyor, oluşturduğum temel mekanik modelleri ANSYS Mechanical üzerinde inceleyerek mukavemet ve gerilme davranışlarını öğreniyorum. İlerleyen dönemde otomotiv ve savunma sanayii alanlarında staj ve projelerle saha tecrübesi kazanmayı hedefliyorum.',
     contact_email: 'alicankarcili20@gmail.com',
     contact_linkedin: 'https://www.linkedin.com/in/alican-karc%C4%B1l%C4%B1-772b78364/',
-    contact_text: 'Savunma sanayii ve otomotiv Ar-Ge staj programları, mekanik tasarım projeleri veya yapısal analiz çalışmaları hakkında doğrudan iletişime geçebilirsiniz.',
+    contact_text: 'Staj imkanları, öğrenci projeleri veya mekanik tasarım çalışmaları hakkında görüşmek isterseniz e-posta ya da LinkedIn üzerinden ulaşabilirsiniz.',
     highlights: [
         {
             icon: 'fas fa-cube',
-            title: 'Mekanik Tasarım & FEA Uygulamaları',
-            sub: 'CATIA V5 & SolidWorks ile 3B modelleme, ANSYS Mechanical ile yapısal doğrulama'
+            title: '3B Modelleme & Analiz Pratiği',
+            sub: 'CATIA V5 ve SolidWorks ile parça/montaj modelleme, ANSYS ile temel statik analiz çalışmaları'
         },
         {
             icon: 'fas fa-wind',
-            title: 'PAÜTECH Hidromobil — Kabuk Ar-Ge',
-            sub: 'Yarış aracı aerodinamik dış kabuk tasarımı ve G1/G2 yüzey sürekliliği geliştirme'
+            title: 'PAÜTECH Hidromobil — Kabuk Ekibi',
+            sub: 'Öğrenci yarış aracı için aerodinamik dış kabuk modelleme ve ekip çalışmaları'
         }
     ]
 };
@@ -943,8 +943,8 @@ async function syncCorporateDatabase(forceContent = false) {
         const scMap = {};
         (scData || []).forEach(r => { scMap[r.key] = r.value; });
 
-        if (forceContent || scMap.content_version !== 'v4_corporate') {
-            await upsertContent('content_version', 'v4_corporate');
+        if (forceContent || scMap.content_version !== 'v5_clean') {
+            await upsertContent('content_version', 'v5_clean');
             await upsertContent('hero_title', CORPORATE_DEFAULTS.hero_title);
             await upsertContent('hero_desc', CORPORATE_DEFAULTS.hero_desc);
             await upsertContent('about_p1', CORPORATE_DEFAULTS.about_p1);
@@ -1855,24 +1855,23 @@ async function loadContentForm() {
         const map = {};
         (data || []).forEach(row => { map[row.key] = row.value; });
 
-        const isV4 = map.content_version === 'v4_corporate';
-        document.getElementById('heroTitle').value       = (isV4 && map.hero_title)       ? map.hero_title       : CORPORATE_DEFAULTS.hero_title;
-        document.getElementById('heroDesc').value        = (isV4 && map.hero_desc)        ? map.hero_desc        : CORPORATE_DEFAULTS.hero_desc;
+        const isV5 = map.content_version === 'v5_clean';
+        document.getElementById('heroTitle').value       = (isV5 && map.hero_title)       ? map.hero_title       : CORPORATE_DEFAULTS.hero_title;
+        document.getElementById('heroDesc').value        = (isV5 && map.hero_desc)        ? map.hero_desc        : CORPORATE_DEFAULTS.hero_desc;
         document.getElementById('logoUrl').value         = map.logo_url || CORPORATE_DEFAULTS.logo_url;
         document.getElementById('cvUrl').value           = map.cv_url   || CORPORATE_DEFAULTS.cv_url;
-        document.getElementById('aboutP1').value         = (isV4 && map.about_p1)         ? map.about_p1         : CORPORATE_DEFAULTS.about_p1;
-        document.getElementById('aboutP2').value         = (isV4 && map.about_p2)         ? map.about_p2         : CORPORATE_DEFAULTS.about_p2;
+        document.getElementById('aboutP1').value         = (isV5 && map.about_p1)         ? map.about_p1         : CORPORATE_DEFAULTS.about_p1;
+        document.getElementById('aboutP2').value         = (isV5 && map.about_p2)         ? map.about_p2         : CORPORATE_DEFAULTS.about_p2;
         document.getElementById('contactEmail').value    = map.contact_email    || CORPORATE_DEFAULTS.contact_email;
         document.getElementById('contactLinkedin').value = map.contact_linkedin || CORPORATE_DEFAULTS.contact_linkedin;
-        document.getElementById('contactText').value     = (isV4 && map.contact_text)     ? map.contact_text     : CORPORATE_DEFAULTS.contact_text;
+        document.getElementById('contactText').value     = (isV5 && map.contact_text)     ? map.contact_text     : CORPORATE_DEFAULTS.contact_text;
 
         if (map.logo_url) {
-            document.querySelectorAll('[data-admin-logo]').forEach(img => { img.src = map.logo_url; });
             const fav = document.getElementById('adminFavicon');
             if (fav) fav.href = map.logo_url;
         }
 
-        if (isV4 && map.highlights) {
+        if (isV5 && map.highlights) {
             try { highlightList = JSON.parse(map.highlights); } catch(e) { highlightList = [...CORPORATE_DEFAULTS.highlights]; }
         } else {
             highlightList = [...CORPORATE_DEFAULTS.highlights];
@@ -1901,7 +1900,7 @@ document.getElementById('contentForm').addEventListener('submit', async (e) => {
     btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Kaydediliyor...';
 
     try {
-        await upsertContent('content_version',  'v4_corporate');
+        await upsertContent('content_version',  'v5_clean');
         await upsertContent('hero_title',       document.getElementById('heroTitle').value.trim());
         await upsertContent('hero_desc',        document.getElementById('heroDesc').value.trim());
         await upsertContent('logo_url',         document.getElementById('logoUrl').value.trim() || 'logo.png');
