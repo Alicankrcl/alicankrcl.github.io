@@ -67,9 +67,9 @@
         /* --- AERODYNAMIC ATELIER: OBSIDIAN, DEEP VIOLET & BRUSHED TITANIUM --- */
         :root {
             --bg-main: #070709;
-            --bg-elevated: rgba(13, 13, 18, 0.84);
-            --bg-surface: rgba(14, 14, 21, 0.82);
-            --bg-surface-hover: rgba(22, 22, 34, 0.9);
+            --bg-elevated: rgba(11, 11, 16, 0.95);
+            --bg-surface: rgba(13, 13, 20, 0.93);
+            --bg-surface-hover: rgba(19, 19, 30, 0.97);
             --titanium: #E4E4E7;
             --titanium-dim: #A1A1AA;
             --titanium-muted: #71717A;
@@ -95,7 +95,7 @@
             --amber: #F59E0B;
             --danger: #F87171;
 
-            --header-bg: rgba(7, 7, 9, 0.78);
+            --header-bg: rgba(7, 7, 10, 0.94);
             --radius-lg: 14px;
             --radius-md: 8px;
             --transition-smooth: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -163,8 +163,6 @@
             height: 70px;
             z-index: 1000;
             background: var(--header-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.06);
             transition: background-color 0.25s ease, border-color 0.25s ease;
         }
@@ -301,9 +299,8 @@
             gap: 10px;
             padding: 10px 8px;
             border-radius: 10px;
-            background: rgba(13, 13, 18, 0.72);
+            background: rgba(11, 11, 16, 0.92);
             border: 1px solid var(--border-color);
-            backdrop-filter: blur(10px);
         }
 
         .vernier-chapters {
@@ -671,9 +668,8 @@
             gap: 6px;
             padding: 5px 8px;
             border-radius: 8px;
-            background: rgba(17, 17, 24, 0.86);
+            background: rgba(13, 13, 20, 0.92);
             border: 1px solid var(--border-color);
-            backdrop-filter: blur(10px);
         }
 
         .flow-ctrl-label {
@@ -812,14 +808,36 @@
             color: var(--primary-lavender);
         }
 
-        /* Metallic Titanium-Violet Card Top Edge Sheen */
+        /* Metallic Titanium-Violet Card Top Edge Sheen & Off-screen Deferral */
+        #simulation-lab {
+            content-visibility: auto;
+            contain-intrinsic-size: auto none auto 700px;
+        }
+
+        #about {
+            content-visibility: auto;
+            contain-intrinsic-size: auto none auto 520px;
+        }
+
+        #skills {
+            content-visibility: auto;
+            contain-intrinsic-size: auto none auto 360px;
+        }
+
+        #contact {
+            content-visibility: auto;
+            contain-intrinsic-size: auto none auto 560px;
+        }
+
         .project-card,
         .sim-console,
         .engineering-hud-card,
         .contact-wrapper {
             position: relative;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .project-card {
+            contain: layout style paint;
         }
 
         .project-card::before,
@@ -851,14 +869,13 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            transition: var(--transition-smooth);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, background-color 0.24s ease;
         }
 
         .projects-grid.showcase-mode .project-card:hover {
             border-color: var(--border-highlight);
             background: var(--bg-surface-hover);
-            transform: translateY(-3px);
-            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
+            transform: translateY(-2px);
         }
 
         .projects-grid.showcase-mode .project-image-slider {
@@ -1856,9 +1873,7 @@
         .project-modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(4, 4, 7, 0.84);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background: rgba(4, 4, 8, 0.88);
             z-index: 2200;
             display: none;
             align-items: center;
@@ -2203,8 +2218,7 @@
         }
 
         dialog#studioPortalDialog::backdrop {
-            background: rgba(4, 4, 7, 0.85);
-            backdrop-filter: blur(8px);
+            background: rgba(4, 4, 8, 0.88);
         }
 
         .studio-dialog-bar {
@@ -3080,6 +3094,7 @@
             } catch (err) {
                 renderSkillsList(DEFAULT_SKILLS_FALLBACK);
             }
+            if (window.recalcScrollMetrics) window.recalcScrollMetrics();
         }
 
         const STATUS_MAP = {
@@ -3289,6 +3304,7 @@
 
             grid.innerHTML = filtered.map(({ project, originalIdx }) => renderProjectCard(project, originalIdx, true)).join('');
             initSliders();
+            if (window.recalcScrollMetrics) window.recalcScrollMetrics();
         }
 
         function syncSimSelectorThumbnails(projects) {
@@ -3334,6 +3350,7 @@
             filterAndRenderProjects();
             grid.style.display = '';
             loading.style.display = 'none';
+            if (window.recalcScrollMetrics) window.recalcScrollMetrics();
         }
 
         function initSliders() {
@@ -3450,10 +3467,12 @@
                 ? 'Audi R8 (CATIA GSD) — 3B Sanal Rüzgar Tüneli & Cd Çözücüsü'
                 : 'Rotax 912 ULS Boxer-4 — 3B Kinematik (θ), Subap & Mukavemet Simülatörü';
             studioDialogEl.showModal();
+            if (window._syncBgWorkers) window._syncBgWorkers();
             trackAnonymousVisit(stationIdx === 2 ? 'studio_audi_cfd' : 'studio_boxer_fea');
         };
         studioDialogEl.addEventListener('close', () => {
             studioFrameEl.src = 'about:blank';
+            if (window._syncBgWorkers) window._syncBgWorkers();
         });
         if (!('closedBy' in HTMLDialogElement.prototype) && studioDialogEl) {
             studioDialogEl.addEventListener('click', (event) => {
@@ -3646,6 +3665,7 @@
             titleEl.textContent = cleanProjectTitle(project.title) + ' — 3B CAD İnceleyici';
             modal.classList.add('open');
             document.body.style.overflow = 'hidden';
+            if (window._syncBgWorkers) window._syncBgWorkers();
 
             // Clean up previous Three.js instance
             if (cadAnimId) cancelAnimationFrame(cadAnimId);
@@ -3761,6 +3781,7 @@
                 cadRenderer.dispose();
                 cadRenderer = null;
             }
+            if (window._syncBgWorkers) window._syncBgWorkers();
         }
 
         document.getElementById('closeCadModalBtn').addEventListener('click', closeCadModal);
@@ -3959,6 +3980,12 @@
         });
 
         /* --- CONTINUOUS FULL-PAGE WIND-TUNNEL POTENTIAL FLOW ENGINE --- */
+        function isAnyHeavyModalOpen() {
+            const studio = document.getElementById('studioPortalDialog');
+            const cad = document.getElementById('cadViewerModal');
+            return Boolean((studio && studio.open) || (cad && cad.classList.contains('open')));
+        }
+
         function initWindTunnelCanvas() {
             const canvas = document.getElementById('windTunnelCanvas');
             if (!canvas) return;
@@ -3967,24 +3994,42 @@
 
             const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const toggleBtn = document.getElementById('windFlowToggle');
-            let isRunning = !reducedMotion;
+            let userEnabled = !reducedMotion;
             const flowSpeed = 42;
             let animId = null;
-            let w = 0, h = 0, dpr = 1;
+            let w = 0, h = 0;
             let phase = 0;
+            let lastDrawTs = 0;
+            let baseGrad = null;
+            let activeGrad = null;
 
             const pointer = { x: 0.72, y: 0.42, tx: 0.72, ty: 0.42, active: false };
+
+            function buildGradients() {
+                const width = Math.max(1, w);
+                baseGrad = ctx.createLinearGradient(0, 0, width, 0);
+                baseGrad.addColorStop(0, 'rgba(228, 228, 231, 0.14)');
+                baseGrad.addColorStop(0.45, 'rgba(167, 139, 250, 0.25)');
+                baseGrad.addColorStop(0.75, 'rgba(196, 181, 253, 0.23)');
+                baseGrad.addColorStop(1, 'rgba(228, 228, 231, 0.11)');
+
+                activeGrad = ctx.createLinearGradient(0, 0, width, 0);
+                activeGrad.addColorStop(0, 'rgba(228, 228, 231, 0.34)');
+                activeGrad.addColorStop(0.45, 'rgba(167, 139, 250, 0.60)');
+                activeGrad.addColorStop(0.75, 'rgba(196, 181, 253, 0.56)');
+                activeGrad.addColorStop(1, 'rgba(228, 228, 231, 0.26)');
+            }
 
             function resize() {
                 const vw = window.innerWidth;
                 const vh = window.innerHeight;
                 if (!vw || !vh) return;
-                dpr = Math.min(window.devicePixelRatio || 1, 2);
                 w = vw;
                 h = vh;
-                canvas.width = Math.round(w * dpr);
-                canvas.height = Math.round(h * dpr);
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                canvas.width = w;
+                canvas.height = h;
+                ctx.setTransform(1, 0, 0, 1, 0, 0);
+                buildGradients();
             }
 
             window.addEventListener('resize', resize, { passive: true });
@@ -4002,17 +4047,31 @@
                 pointer.ty = 0.42;
             });
 
+            function syncWindRunState() {
+                const shouldRun = userEnabled && !document.hidden && !isAnyHeavyModalOpen();
+                if (shouldRun && !animId) {
+                    lastDrawTs = performance.now();
+                    animId = requestAnimationFrame(loop);
+                } else if (!shouldRun && animId) {
+                    cancelAnimationFrame(animId);
+                    animId = null;
+                }
+            }
+
+            window._syncWindFlowPause = syncWindRunState;
+            document.addEventListener('visibilitychange', syncWindRunState);
+
             if (toggleBtn) {
-                toggleBtn.textContent = isRunning ? 'Akışı Durdur' : 'Akışı Başlat';
+                toggleBtn.textContent = userEnabled ? 'Akışı Durdur' : 'Akışı Başlat';
                 toggleBtn.addEventListener('click', () => {
-                    isRunning = !isRunning;
-                    toggleBtn.textContent = isRunning ? 'Akışı Durdur' : 'Akışı Başlat';
-                    if (isRunning && !animId) {
-                        loop();
-                    } else if (!isRunning && animId) {
+                    userEnabled = !userEnabled;
+                    toggleBtn.textContent = userEnabled ? 'Akışı Durdur' : 'Akışı Başlat';
+                    if (!userEnabled && animId) {
                         cancelAnimationFrame(animId);
                         animId = null;
                         drawFrame();
+                    } else {
+                        syncWindRunState();
                     }
                 });
             }
@@ -4024,13 +4083,12 @@
                 pointer.x += (pointer.tx - pointer.x) * 0.08;
                 pointer.y += (pointer.ty - pointer.y) * 0.08;
 
-                const scrollBiasY = ((window.pageYOffset || 0) * 0.08) % Math.max(120, h);
                 const foilX = w * 0.74;
                 const foilY = h * 0.36;
                 const px = w * pointer.x;
                 const py = h * pointer.y;
-                const lineCount = 28;
-                const stepX = 18;
+                const lineCount = 18;
+                const stepX = 36;
 
                 for (let i = 0; i < lineCount; i++) {
                     const baseY = ((i + 0.5) / lineCount) * h;
@@ -4040,14 +4098,6 @@
                         Math.max(0, 1 - distToFoilY / (h * 0.38)) * 0.85,
                         pointer.active ? Math.max(0, 1 - distToCursorY / (h * 0.28)) : 0
                     );
-
-                    const grad = ctx.createLinearGradient(0, baseY, w, baseY);
-                    const baseAlpha = 0.14 + energy * 0.34;
-                    const violetAlpha = 0.24 + energy * 0.48;
-                    grad.addColorStop(0, `rgba(228, 228, 231, ${baseAlpha.toFixed(3)})`);
-                    grad.addColorStop(0.45, `rgba(167, 139, 250, ${violetAlpha.toFixed(3)})`);
-                    grad.addColorStop(0.75, `rgba(196, 181, 253, ${(violetAlpha * 0.92).toFixed(3)})`);
-                    grad.addColorStop(1, `rgba(228, 228, 231, ${(baseAlpha * 0.75).toFixed(3)})`);
 
                     ctx.beginPath();
                     for (let x = -20; x <= w + 20; x += stepX) {
@@ -4064,14 +4114,15 @@
                             deflP = (dyP / r2P) * 2200;
                         }
 
-                        const wave = Math.sin(x * 0.01 - phase + i * 0.34 + scrollBiasY * 0.005) * (2.6 + energy * 4.2);
+                        const wave = Math.sin(x * 0.01 - phase + i * 0.34) * (2.6 + energy * 4.0);
                         const y = baseY + deflF + deflP + wave;
                         if (x === -20) ctx.moveTo(x, y);
                         else ctx.lineTo(x, y);
                     }
 
-                    ctx.strokeStyle = grad;
-                    ctx.lineWidth = energy > 0.38 ? 1.45 : 0.95;
+                    const isActiveBand = energy > 0.36;
+                    ctx.strokeStyle = isActiveBand ? activeGrad : baseGrad;
+                    ctx.lineWidth = isActiveBand ? 1.4 : 0.95;
                     ctx.stroke();
 
                     if (i % 2 === 0) {
@@ -4080,25 +4131,27 @@
                         const dyF = baseY - foilY;
                         const ty = baseY + (dyF / (dxF * dxF + dyF * dyF + 4200)) * 2800;
                         ctx.beginPath();
-                        ctx.arc(tracerX, ty, energy > 0.35 ? 1.85 : 1.25, 0, Math.PI * 2);
-                        ctx.fillStyle = energy > 0.35 ? 'rgba(221, 214, 254, 0.9)' : 'rgba(228, 228, 231, 0.45)';
+                        ctx.arc(tracerX, ty, isActiveBand ? 1.85 : 1.25, 0, Math.PI * 2);
+                        ctx.fillStyle = isActiveBand ? 'rgba(221, 214, 254, 0.88)' : 'rgba(228, 228, 231, 0.42)';
                         ctx.fill();
                     }
                 }
             }
 
-            function loop() {
-                if (!isRunning) {
+            function loop(now) {
+                if (!userEnabled || document.hidden || isAnyHeavyModalOpen()) {
                     animId = null;
                     return;
                 }
-                phase += (flowSpeed / 35) * 0.032;
-                drawFrame();
                 animId = requestAnimationFrame(loop);
+                if (now - lastDrawTs < 32) return;
+                lastDrawTs = now;
+                phase += (flowSpeed / 35) * 0.05;
+                drawFrame();
             }
 
             drawFrame();
-            if (isRunning) loop();
+            if (userEnabled) animId = requestAnimationFrame(loop);
         }
 
         /* --- SPLIT-STAGE LIVE 3D WEBGL CONSOLE --- */
@@ -4131,6 +4184,29 @@
 
         let liveSimStation = 1;
         let liveFrameMounted = false;
+        let isSimInViewport = false;
+        let isSimContentSkipped = false;
+
+        function setLiveSimPaused(paused) {
+            if (!liveFrameMounted) return;
+            const frame = document.getElementById('simLiveFrame');
+            if (!frame || !frame.contentWindow) return;
+            try {
+                frame.contentWindow.postMessage({ type: 'setPaused', paused: Boolean(paused) }, '*');
+            } catch (e) {}
+        }
+
+        function syncLiveSimPause() {
+            const shouldPause = document.hidden || isSimContentSkipped || !isSimInViewport || isAnyHeavyModalOpen();
+            setLiveSimPaused(shouldPause);
+        }
+
+        window._syncBgWorkers = function() {
+            if (window._syncWindFlowPause) window._syncWindFlowPause();
+            syncLiveSimPause();
+        };
+
+        document.addEventListener('visibilitychange', syncLiveSimPause);
 
         function mountLiveSimFrame(stationId) {
             const frame = document.getElementById('simLiveFrame');
@@ -4143,6 +4219,7 @@
                     try {
                         frame.contentWindow.postMessage({ type: 'flyToStation', station: liveSimStation }, '*');
                     } catch (e) {}
+                    syncLiveSimPause();
                 });
                 frame.src = `studio.html?station=${stationId}&preview=1`;
             } else {
@@ -4187,18 +4264,31 @@
         function initSimulationConsole() {
             const tabs = document.querySelectorAll('.sim-tab-btn');
             const labSection = document.getElementById('simulation-lab');
+            const liveViewport = document.querySelector('.sim-live-viewport');
             if (!tabs.length) return;
             renderSimStageMeta(1);
 
-            if (labSection && 'IntersectionObserver' in window) {
-                const simObserver = new IntersectionObserver((entries, obs) => {
-                    if (entries[0].isIntersecting) {
+            if (labSection) {
+                labSection.addEventListener('contentvisibilityautostatechange', (e) => {
+                    isSimContentSkipped = Boolean(e.skipped);
+                    if (!e.skipped && isSimInViewport) {
                         mountLiveSimFrame(liveSimStation);
-                        obs.disconnect();
                     }
-                }, { rootMargin: '400px 0px' });
-                simObserver.observe(labSection);
+                    syncLiveSimPause();
+                });
+            }
+
+            if (liveViewport && 'IntersectionObserver' in window) {
+                const simObserver = new IntersectionObserver((entries) => {
+                    isSimInViewport = entries[0].isIntersecting;
+                    if (isSimInViewport) {
+                        mountLiveSimFrame(liveSimStation);
+                    }
+                    syncLiveSimPause();
+                }, { rootMargin: '150px 0px' });
+                simObserver.observe(liveViewport);
             } else {
+                isSimInViewport = true;
                 mountLiveSimFrame(1);
             }
 
@@ -4324,13 +4414,31 @@
             }
         });
 
-        /* --- THROTTLED SCROLL HANDLER --- */
+        /* --- ZERO-REFLOW CACHED SCROLL HANDLER --- */
         const backToTopBtn = document.getElementById('backToTopBtn');
         const progressBar = document.getElementById('scrollProgressBar');
         const headerEl = document.getElementById('header');
-        const sections = document.querySelectorAll('section');
-        const navItems = document.querySelectorAll('.nav-links a');
+        const vernierMmEl = document.getElementById('vernierMm');
+        const vernierBtns = Array.from(document.querySelectorAll('.vernier-btn'));
+        const sections = Array.from(document.querySelectorAll('section'));
+        const navLinkItems = Array.from(document.querySelectorAll('.nav-links a'))
+            .filter(item => {
+                const href = item.getAttribute('href');
+                return href && href.startsWith('#');
+            })
+            .map(item => ({ el: item, id: item.getAttribute('href').slice(1) }));
+
+        let sectionTops = [];
+        let cachedDocHeight = 1;
         let scrollTicking = false;
+
+        window.recalcScrollMetrics = function() {
+            sectionTops = sections.map(s => ({ id: s.getAttribute('id'), top: s.offsetTop }));
+            cachedDocHeight = Math.max(1, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+        };
+        window.recalcScrollMetrics();
+        window.addEventListener('resize', window.recalcScrollMetrics, { passive: true });
+        window.addEventListener('load', window.recalcScrollMetrics, { passive: true });
 
         backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
@@ -4339,28 +4447,25 @@
                 scrollTicking = true;
                 requestAnimationFrame(() => {
                     const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-                    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-                    const progress = docHeight > 0 ? (scrollTop / docHeight) : 0;
+                    const progress = Math.min(1, Math.max(0, scrollTop / cachedDocHeight));
                     progressBar.style.transform = `scaleX(${progress})`;
-                    const vernierMm = document.getElementById('vernierMm');
-                    if (vernierMm) vernierMm.textContent = (progress * 150).toFixed(1).padStart(5, '0') + ' mm';
+                    if (vernierMmEl) vernierMmEl.textContent = (progress * 150).toFixed(1).padStart(5, '0') + ' mm';
 
                     headerEl.classList.toggle('scrolled', scrollTop > 50);
                     backToTopBtn.classList.toggle('show', scrollTop > 450);
 
-                    let current = '';
-                    sections.forEach(section => {
-                        if (scrollTop >= (section.offsetTop - 260)) current = section.getAttribute('id');
-                    });
-                    navItems.forEach(item => {
-                        const href = item.getAttribute('href');
-                        if (href && href.startsWith('#')) {
-                            item.classList.toggle('active', href.slice(1) === current);
+                    let current = 'home';
+                    for (let i = 0; i < sectionTops.length; i++) {
+                        if (scrollTop >= (sectionTops[i].top - 260)) {
+                            current = sectionTops[i].id;
                         }
-                    });
-                    document.querySelectorAll('.vernier-btn').forEach(btn => {
-                        btn.classList.toggle('active', btn.dataset.target === (current || 'home'));
-                    });
+                    }
+                    for (let i = 0; i < navLinkItems.length; i++) {
+                        navLinkItems[i].el.classList.toggle('active', navLinkItems[i].id === current);
+                    }
+                    for (let i = 0; i < vernierBtns.length; i++) {
+                        vernierBtns[i].classList.toggle('active', vernierBtns[i].dataset.target === current);
+                    }
                     scrollTicking = false;
                 });
             }

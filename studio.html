@@ -2328,8 +2328,37 @@
         let lastSolverDomUpdate = 0;
         const streamColor = new THREE.Color();
 
+        let isPreviewEmbed = false;
+        let isExternalPaused = false;
+        let simRafId = null;
+        let lastRenderTs = 0;
+
+        function setStudioPaused(paused) {
+            isExternalPaused = Boolean(paused);
+            if (!isExternalPaused && !simRafId && !document.hidden) {
+                lastFrameTime = performance.now();
+                simRafId = requestAnimationFrame(animate);
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !isExternalPaused && !simRafId) {
+                lastFrameTime = performance.now();
+                simRafId = requestAnimationFrame(animate);
+            }
+        });
+
         function animate(now) {
-            requestAnimationFrame(animate);
+            if (isExternalPaused || document.hidden) {
+                simRafId = null;
+                return;
+            }
+            simRafId = requestAnimationFrame(animate);
+            if (isPreviewEmbed && now - lastRenderTs < 32) {
+                return;
+            }
+            lastRenderTs = now;
+
             const dt = Math.min(0.05, Math.max(0.004, (now - lastFrameTime) * 0.001));
             lastFrameTime = now;
 
@@ -2353,7 +2382,7 @@
                 updateEngineSoundFrequency();
 
                 // Throttle DOM text updates in Solver Window to ~12 Hz (every 85ms) so it never causes layout lag!
-                if (now - lastSolverDomUpdate > 85 && !document.getElementById('solverWindow').classList.contains('closed')) {
+                if (!isPreviewEmbed && now - lastSolverDomUpdate > 85 && !document.getElementById('solverWindow').classList.contains('closed')) {
                     lastSolverDomUpdate = now;
                     runEngineSolver(crankAngle);
                 }
@@ -2429,18 +2458,22 @@
         // Check URL parameter ?station=0|1|2 and ?preview=1 on startup
         const urlParams = new URLSearchParams(window.location.search);
         const urlStation = urlParams.get('station');
-        const isPreviewEmbed = urlParams.get('preview') === '1';
+        isPreviewEmbed = urlParams.get('preview') === '1';
         if (isPreviewEmbed) {
             document.body.classList.add('preview-embed');
             scene.background.setHex(0x08080E);
+            renderer.setPixelRatio(1);
             controls.enableZoom = false;
             controls.autoRotate = true;
-            controls.autoRotateSpeed = 0.85;
+            controls.autoRotateSpeed = 0.75;
         }
 
         window.addEventListener('message', (ev) => {
-            if (ev.data && ev.data.type === 'flyToStation' && typeof window.flyToStation === 'function') {
+            if (!ev.data) return;
+            if (ev.data.type === 'flyToStation' && typeof window.flyToStation === 'function') {
                 window.flyToStation(Number(ev.data.station));
+            } else if (ev.data.type === 'setPaused') {
+                setStudioPaused(Boolean(ev.data.paused));
             }
         });
 
@@ -2450,7 +2483,7 @@
         controls.target.copy(STATIONS[initStIdx].lookAt);
         isCameraTransitioning = false;
 
-        requestAnimationFrame(animate);
+        simRafId = requestAnimationFrame(animate);
     </script>
 </body>
 </html>
